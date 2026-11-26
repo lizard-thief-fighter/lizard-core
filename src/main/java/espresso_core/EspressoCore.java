@@ -1,11 +1,17 @@
 package espresso_core;
 
+import espresso_core.modifier.ModifierCommand;
+import espresso_core.modifier.WorldModifiers;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -20,6 +26,9 @@ public final class EspressoCore {
     public EspressoCore(IEventBus modBus) {
         ITEMS.register(modBus);
         modBus.addListener(EspressoCore::addToCreativeTabs);
+        NeoForge.EVENT_BUS.addListener((ServerStartingEvent e) -> WorldModifiers.get(e.getServer()));
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> WorldModifiers.clearPending());
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> ModifierCommand.register(e.getDispatcher()));
     }
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
