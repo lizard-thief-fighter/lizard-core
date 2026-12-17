@@ -1,5 +1,4 @@
 {
-  "_comment": "Banners, signs, frames and other decoration from several mods, plus coarse dirt and silt; beds with sleeping bags and hammocks; mangrove roots; wool with carpet, and moss with moss carpet.",
   "priority": 501,
   "add": {
     "/(minecraft|dye_depot):(?<color>.+)_banner/": [

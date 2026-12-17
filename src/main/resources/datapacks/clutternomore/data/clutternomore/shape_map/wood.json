@@ -1,5 +1,4 @@
 {
-  "_comment": "Wood-type families shared across mods (Every Compat, Farmer's Delight, Another Furniture, Woodworks, No Man's Land), plus fences and doors of every material, bookshelves with chiseled bookshelves, and leaves with leaf piles.",
   "priority": 501,
   "add": {
     "minecraft:bamboo_block": [

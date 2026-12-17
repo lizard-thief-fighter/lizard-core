@@ -1,5 +1,4 @@
 {
-  "_comment": "Another Furniture and its Every Compat woods (pine, maple, walnut and willow from No Man's Land). Shutters and drawers join the door and chest sets in wood.json (the oak drawer joins Woodworks' oak chest; vanilla chest is hidden in EMI instead); tall stools join Create's seats in create.json; curtains join banners in decoration.json.",
   "priority": 501,
   "add": {
     "/another_furniture:(?<wood>.+)_chair/": [

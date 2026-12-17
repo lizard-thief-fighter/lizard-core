@@ -6,9 +6,6 @@
   "ingredient": [
     {
       "item": "minecraft:iron_chestplate"
-    },
-    {
-      "item": "shieldexp:iron_shield"
     }
   ],
   "result": {

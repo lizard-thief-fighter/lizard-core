@@ -33,9 +33,6 @@
         },
         "create:potion_fluid_bottle_type": "regular"
       }
-    },
-    {
-      "id": "lizard_core:breeze_powder"
     }
   ]
 }

@@ -1,25 +1,31 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vista"
+    }
+  ],
   "type": "modestmagic:infusing",
-  "base": { 
-    "item": "modestmagic:enchantment_tablet" 
+  "base": {
+    "item": "modestmagic:enchantment_tablet"
   },
   "ingredients": [
-  {
-	  "item": "minecraft:diamond"
-	},
-  {
-	  "item": "vista:crystalline"
-	},
-  {
-	  "item": "minecraft:amethyst_cluster"
-	},
-  {
-	  "item": "minecraft:glass_bottle"
-	}
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "vista:crystalline"
+    },
+    {
+      "item": "minecraft:amethyst_cluster"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
   ],
   "results": [
-  {
-    "id": "modestmagic:enchantment_tablet_recollection"
-  }
-]
+    {
+      "id": "modestmagic:enchantment_tablet_recollection"
+    }
+  ]
 }

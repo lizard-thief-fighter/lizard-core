@@ -1,6 +1,9 @@
 {
   "values": [
     "#minecraft:walls",
-    "vista:viewfinder"
+    {
+      "id": "vista:viewfinder",
+      "required": false
+    }
   ]
 }

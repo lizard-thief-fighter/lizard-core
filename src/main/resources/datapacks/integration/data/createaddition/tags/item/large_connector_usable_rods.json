@@ -1,5 +1,8 @@
 {
   "values": [
-    "createaddition:brass_rod"
+    {
+      "id": "createaddition:brass_rod",
+      "required": false
+    }
   ]
 }

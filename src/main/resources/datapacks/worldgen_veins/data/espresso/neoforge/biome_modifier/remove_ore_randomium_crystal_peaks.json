@@ -1,6 +1,0 @@
-{
-  "type": "neoforge:remove_features",
-  "biomes": "#espresso:no_ore_randomium",
-  "features": "randomium:ore_randomium",
-  "steps": "underground_ores"
-}

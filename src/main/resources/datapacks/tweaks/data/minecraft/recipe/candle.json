@@ -6,7 +6,7 @@
       "item": "minecraft:redstone_torch"
     },
     "#": {
-      "tag": "c:wax"
+      "tag": "espresso:wax"
     }
   },
   "pattern": [

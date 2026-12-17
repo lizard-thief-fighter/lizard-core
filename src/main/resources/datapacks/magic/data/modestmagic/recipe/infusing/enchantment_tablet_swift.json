@@ -1,14 +1,11 @@
 {
   "type": "modestmagic:infusing",
-  "base": { 
-    "item": "modestmagic:enchantment_tablet" 
+  "base": {
+    "item": "modestmagic:enchantment_tablet"
   },
   "ingredients": [
     {
       "item": "minecraft:diamond"
-    },
-    {
-      "item": "quark:diamond_heart"
     },
     {
       "item": "minecraft:ender_pearl"
@@ -18,8 +15,8 @@
     }
   ],
   "results": [
-  {
-    "id": "modestmagic:enchantment_tablet_swift"
-  }
-]
+    {
+      "id": "modestmagic:enchantment_tablet_swift"
+    }
+  ]
 }

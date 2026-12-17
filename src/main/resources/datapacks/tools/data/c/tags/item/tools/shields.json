@@ -1,6 +1,5 @@
 {
   "values": [
-    "minecraft:shield",
-    "#shieldexp:shields"
+    "minecraft:shield"
   ]
 }

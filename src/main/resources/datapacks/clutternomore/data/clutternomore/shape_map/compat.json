@@ -1,4 +1,3 @@
 {
-  "_comment": "Intentionally empty. This path overrides Clutter No More's built-in compat shape map; Espresso's own maps are the other files in this folder.",
   "add": {}
 }

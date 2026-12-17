@@ -1,6 +1,0 @@
-{
-  "type": "lithostitched:add_features",
-  "biomes": "terralith:wintry_lowlands",
-  "features": "espresso:frosted/trees_heavy",
-  "step": "vegetal_decoration"
-}

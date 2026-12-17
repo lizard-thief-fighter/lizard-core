@@ -33,10 +33,6 @@
         },
         "create:potion_fluid_bottle_type": "regular"
       }
-    },
-    {
-      "id": "oreganized:silver_nugget",
-      "count": 5
     }
   ]
 }
