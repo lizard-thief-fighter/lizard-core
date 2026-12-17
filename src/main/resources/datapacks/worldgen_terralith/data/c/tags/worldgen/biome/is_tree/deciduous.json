@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "espresso:mixed_jungle_birch_forest",
+    "espresso:mixed_jungle_dark_forest",
+    "espresso:mixed_jungle_forest",
+    "espresso:mixed_taiga_birch_forest",
+    "espresso:mixed_taiga_dark_forest",
+    "espresso:mixed_taiga_forest",
+    "espresso:windswept_woodland"
+  ]
+}

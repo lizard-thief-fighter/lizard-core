@@ -1,0 +1,14 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": [
+    "terralith:rocky_mountains"
+  ],
+  "replacement": "minecraft:stony_peaks",
+  "parameters": {
+    "temperature": [
+      0.1625,
+      0.2
+    ]
+  }
+}

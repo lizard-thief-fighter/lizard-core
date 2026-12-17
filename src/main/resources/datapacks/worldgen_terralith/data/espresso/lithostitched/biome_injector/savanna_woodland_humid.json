@@ -1,0 +1,14 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": [
+    "minecraft:windswept_savanna"
+  ],
+  "replacement": "espresso:savanna_woodland",
+  "parameters": {
+    "humidity": [
+      0.275,
+      0.3
+    ]
+  }
+}

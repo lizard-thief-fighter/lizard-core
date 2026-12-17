@@ -1,0 +1,19 @@
+{
+  "_comment": "Redstone components, vanilla and Create/Simulated. The first item of each set is its parent, the only one with a recipe.",
+  "priority": 501,
+  "add": {
+    "minecraft:repeater": ["minecraft:comparator"],
+    "minecraft:dispenser": ["minecraft:dropper"],
+    "minecraft:lever": ["create:analog_lever"],
+    "minecraft:piston": ["create:mechanical_piston"],
+    "minecraft:sticky_piston": ["create:sticky_mechanical_piston"],
+
+    "create:pulse_timer": [
+      "create:pulse_repeater",
+      "create:pulse_extender"
+    ],
+    "create:powered_latch": ["create:powered_toggle_latch"],
+    "simulated:directional_linked_receiver": ["simulated:modulating_linked_receiver"],
+    "simulated:redstone_accumulator": ["simulated:redstone_inductor"]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": "terralith:coastal/trees_hawaii",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.3,
+        "feature": {
+          "feature": "terralith:cave/jungle/tree_lollipop",
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.12,
+        "feature": {
+          "feature": "terralith:cave/jungle/tree_pompom",
+          "placement": []
+        }
+      },
+      {
+        "chance": 0.1,
+        "feature": {
+          "feature": "terralith:cave/jungle/tree_small",
+          "placement": []
+        }
+      }
+    ]
+  }
+}

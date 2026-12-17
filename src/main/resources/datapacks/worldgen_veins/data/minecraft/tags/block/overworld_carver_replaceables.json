@@ -1,0 +1,59 @@
+{
+  "values": [
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:calcite",
+    {
+      "id": "create:limestone",
+      "required": false
+    },
+    "minecraft:granite",
+    "minecraft:andesite",
+    "minecraft:tuff",
+    {
+      "id": "nomansland:quartzite",
+      "required": false
+    },
+    {
+      "id": "nomansland:siltstone",
+      "required": false
+    },
+    {
+      "id": "create:asurine",
+      "required": false
+    },
+    {
+      "id": "create:crimsite",
+      "required": false
+    },
+    {
+      "id": "create:ochrum",
+      "required": false
+    },
+    {
+      "id": "create:veridium",
+      "required": false
+    },
+    {
+      "id": "oreganized:glance",
+      "required": false
+    },
+    "minecraft:raw_iron_block",
+    "minecraft:raw_copper_block",
+    "minecraft:raw_gold_block",
+    {
+      "id": "create:raw_zinc_block",
+      "required": false
+    },
+    {
+      "id": "oreganized:raw_silver_block",
+      "required": false
+    },
+    {
+      "id": "oreganized:raw_lead_block",
+      "required": false
+    },
+    "minecraft:lapis_block",
+    "minecraft:redstone_block"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": "espresso:sakura/bush_pink",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.1,
+        "feature": {
+          "feature": "espresso:sakura/bush_white",
+          "placement": []
+        }
+      }
+    ]
+  }
+}

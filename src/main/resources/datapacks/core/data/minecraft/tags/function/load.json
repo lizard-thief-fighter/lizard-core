@@ -1,0 +1,8 @@
+{
+    "values": [
+        "espresso:load"
+    ],
+    "remove": [
+        "terralith:setup.mcfunction"
+    ]
+}

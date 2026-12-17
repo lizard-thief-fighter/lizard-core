@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:calcite",
+    {
+      "id": "create:limestone",
+      "required": false
+    }
+  ]
+}

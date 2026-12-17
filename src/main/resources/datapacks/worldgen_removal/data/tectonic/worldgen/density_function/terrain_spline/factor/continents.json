@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:max",
+  "argument1": "espresso:tectonic/factor_continents_raw",
+  "argument2": 4.0
+}

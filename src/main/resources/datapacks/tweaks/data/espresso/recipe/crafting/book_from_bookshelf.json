@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:bookshelves"
+    }
+  ],
+  "result": {
+    "id": "minecraft:book",
+    "count": 3
+  }
+}

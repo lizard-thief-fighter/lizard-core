@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "endless_void"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "lizard_core"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "endless_void:teal_jelly"
+    }
+  ],
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "potions": "minecraft:mundane"
+    }
+  },
+  "reagent": {
+    "item": "endless_void:teal_jelly"
+  },
+  "output": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "lizard_core:levitation"
+      }
+    }
+  }
+}

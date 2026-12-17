@@ -1,0 +1,30 @@
+{
+  "_comment": "Oreganized lead, silver, glance and grimstone (stellar/lunar) families.",
+  "priority": 501,
+  "add": {
+    "oreganized:cut_lead": [
+      "oreganized:lead_bricks",
+      "oreganized:lead_pillar"
+    ],
+    "oreganized:polished_glance": [
+      "oreganized:chiseled_glance"
+    ],
+    "/oreganized:(?<state>blemished_|tarnished_|)cut_silver/": [
+      "oreganized:${state}chiseled_silver",
+      "oreganized:${state}silver_pillar",
+      "oreganized:${state}silver_lattice"
+    ],
+    "oreganized:polished_dark_grimstone": [
+      "oreganized:chiseled_dark_grimstone"
+    ],
+    "oreganized:dark_grimstone_spyre_block": [
+      "oreganized:dark_grimstone_pillar"
+    ],
+    "oreganized:dark_grimstone_spyre": [
+      "oreganized:dark_grimstone_spyre_fence"
+    ],
+    "oreganized:pale_grimstone_spyre": [
+      "oreganized:pale_grimstone_spyre_fence"
+    ]
+  }
+}

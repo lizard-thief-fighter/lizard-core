@@ -1,0 +1,21 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": [
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "terralith:bryce_canyon",
+    "terralith:red_oasis"
+  ],
+  "replacement": "espresso:sandy_shrubland",
+  "parameters": {
+    "temperature": [
+      0.55,
+      0.5875
+    ],
+    "humidity": [
+      -0.1,
+      1.0
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": [
+    "terralith:yosemite_lowlands"
+  ],
+  "replacement": "terralith:shrubland",
+  "parameters": {
+    "temperature": [
+      0.1625,
+      0.2
+    ]
+  }
+}

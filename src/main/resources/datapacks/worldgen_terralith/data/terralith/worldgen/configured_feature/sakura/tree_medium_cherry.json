@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": "espresso:sakura/tree_medium_cherry_pink",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.1,
+        "feature": {
+          "feature": "espresso:sakura/tree_medium_cherry_white",
+          "placement": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#lizard_core:cave_indicator/diorite",
+  "features": "espresso:cave_indicator/diorite_clearing",
+  "step": "underground_decoration"
+}

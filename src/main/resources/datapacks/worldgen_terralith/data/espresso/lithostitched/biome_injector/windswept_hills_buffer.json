@@ -1,0 +1,16 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": [
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills",
+    "terralith:windswept_spires"
+  ],
+  "replacement": "terralith:highlands",
+  "parameters": {
+    "temperature": [
+      -0.23,
+      1.0
+    ]
+  }
+}

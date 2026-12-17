@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#lizard_core:cave_indicator/granite",
+  "features": "espresso:cave_indicator/granite_roots",
+  "step": "underground_decoration"
+}

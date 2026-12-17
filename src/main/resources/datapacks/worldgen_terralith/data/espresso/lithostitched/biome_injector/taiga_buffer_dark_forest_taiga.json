@@ -1,0 +1,21 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": [
+    "minecraft:taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+    "terralith:birch_taiga"
+  ],
+  "replacement": "espresso:mixed_taiga_dark_forest",
+  "parameters": {
+    "temperature": [
+      0.125,
+      0.1625
+    ],
+    "humidity": [
+      0.3,
+      1.0
+    ]
+  }
+}

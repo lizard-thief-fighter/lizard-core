@@ -1,0 +1,7 @@
+{
+  "values": {
+    "minecraft:coal_block": {
+      "burn_time": 400
+    }
+  }
+}

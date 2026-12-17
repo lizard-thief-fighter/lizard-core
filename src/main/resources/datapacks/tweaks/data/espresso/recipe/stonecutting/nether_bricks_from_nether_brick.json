@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "minecraft:nether_brick"
+  },
+  "result": {
+    "id": "minecraft:nether_bricks",
+    "count": 4
+  }
+}
