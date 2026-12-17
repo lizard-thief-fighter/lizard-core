@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exposure"
+    }
+  ],
   "type": "exposure:film_developing",
   "film": {
     "tag": "c:gems/quartz"

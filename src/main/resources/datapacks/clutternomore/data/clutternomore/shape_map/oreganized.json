@@ -4,11 +4,6 @@
     "oreganized:cut_lead": [
       "oreganized:lead_bricks",
       "oreganized:lead_pillar"
-    ],
-    "/oreganized:(?<state>blemished_|tarnished_|)cut_silver/": [
-      "oreganized:${state}chiseled_silver",
-      "oreganized:${state}silver_pillar",
-      "oreganized:${state}silver_lattice"
     ]
   }
 }
