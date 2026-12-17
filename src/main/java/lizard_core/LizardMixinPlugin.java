@@ -1,0 +1,87 @@
+package lizard_core;
+
+import net.neoforged.fml.loading.FMLLoader;
+import org.objectweb.asm.tree.ClassNode;
+import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
+import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public final class LizardMixinPlugin implements IMixinConfigPlugin {
+    private static final String PACKAGE = "lizard_core.mixin.";
+
+    private static final Map<String, String> FEATURE = Map.ofEntries(
+            Map.entry("StrongholdPortalRoomMixin", "no_stronghold_portal_room"),
+            Map.entry("ChunkGeneratorMixin", "fast_locate"),
+            Map.entry("StructureMixin", "world_modifiers"),
+            Map.entry("StructureTemplateMixin", "world_modifiers"),
+            Map.entry("NoiseBasedChunkGeneratorMixin", "base_stone"),
+            Map.entry("perf.BiomeSourceLocateMixin", "fast_locate"),
+            Map.entry("perf.ChunkGeneratorLocateMixin", "fast_locate"),
+            Map.entry("perf.MapItemBiomePreviewMixin", "fast_locate"),
+            Map.entry("perf.ClimateSamplerMixin", "climate_cache"),
+            Map.entry("perf.ServerRecipeBookMixin", "no_recipe_book"),
+            Map.entry("perf.ServerPlayerRecipeMixin", "no_recipe_book"),
+            Map.entry("perf.ServerAdvancementManagerRecipeFilterMixin", "no_recipe_book"),
+            Map.entry("perf.RecipeBookMixin", "no_recipe_book"),
+            Map.entry("tweaks.ItemStackBrokenMixin", "broken_items"),
+            Map.entry("tweaks.EnchantmentHelperBrokenMixin", "broken_items"),
+            Map.entry("tweaks.MobInteractBrokenToolMixin", "broken_items"),
+            Map.entry("tweaks.CreeperBrokenIgniterMixin", "broken_items"),
+            Map.entry("tweaks.PathMakingBrokenToolMixin", "broken_items"),
+            Map.entry("tweaks.CuttingBoardBrokenToolMixin", "broken_items"),
+            Map.entry("tweaks.TorchflowerLightMixin", "torchflower_light"),
+            Map.entry("tweaks.PottedTorchflowerLightMixin", "torchflower_light"),
+            Map.entry("tweaks.AzaleaNoTreeMixin", "azalea_no_tree"),
+            Map.entry("tweaks.MonsterSunlitLeavesMixin", "sunlit_leaves"),
+            Map.entry("tweaks.NoAdvancementsMixin", "no_advancements"),
+            Map.entry("client.CreateWorldGameTabMixin", "world_modifiers"),
+            Map.entry("client.CreateWorldScreenMixin", "world_modifiers"),
+            Map.entry("client.OptionsMixin", "default_options"),
+            Map.entry("client.options.OptionsNameCaptureMixin", "settings_screen"),
+            Map.entry("client.tweaks.ClientRecipeBookMixin", "no_recipe_book"),
+            Map.entry("client.tweaks.SmithingTemplateTooltipMixin", "smithing_tooltip_cleanup"),
+            Map.entry("client.tweaks.InBedChatScreenTipsMixin", "sleep_tips"),
+            Map.entry("client.tweaks.ChatComponentInBedMixin", "sleep_tips"),
+            Map.entry("client.tweaks.LambDynLightsEngineMixin", "leak_fixes"),
+            Map.entry("client.tweaks.LambDynLightsToClearMixin", "leak_fixes"));
+
+    private static final Map<String, String> NEEDS = Map.of(
+            "tweaks.PathMakingBrokenToolMixin", "nomansland",
+            "tweaks.CuttingBoardBrokenToolMixin", "farmersdelight",
+            "client.tweaks.LambDynLightsEngineMixin", "lambdynlights",
+            "client.tweaks.LambDynLightsToClearMixin", "lambdynlights");
+
+    @Override
+    public void onLoad(String mixinPackage) {}
+
+    @Override
+    public String getRefMapperConfig() {
+        return null;
+    }
+
+    @Override
+    public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        String name = mixinClassName.startsWith(PACKAGE) ? mixinClassName.substring(PACKAGE.length()) : mixinClassName;
+        String mod = NEEDS.get(name);
+        if (mod != null && FMLLoader.getLoadingModList().getModFileById(mod) == null) return false;
+        String key = FEATURE.get(name);
+        return key == null || Features.on(key);
+    }
+
+    @Override
+    public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}
+
+    @Override
+    public List<String> getMixins() {
+        return null;
+    }
+
+    @Override
+    public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
+
+    @Override
+    public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
+}

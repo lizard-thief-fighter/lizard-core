@@ -16,7 +16,6 @@ jobs:
         run: |
           [ -n "$MODRINTH_TOKEN" ] || { echo "::error::missing MODRINTH_TOKEN secret"; exit 1; }
           [ -n "$MODRINTH_ID" ] || { echo "::error::missing MODRINTH_ID variable"; exit 1; }
-          # fileless version gets rejected after auth, so nothing is created
           jq -n --arg id "$MODRINTH_ID" \
             '{project_id: $id, name: "check", version_number: "0.0.0-check", changelog: "",
               game_versions: ["1.21.1"], loaders: ["neoforge"], version_type: "alpha",

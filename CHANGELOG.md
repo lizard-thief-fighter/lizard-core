@@ -1,5 +1,104 @@
 # changelog
 
+## 0.15.0
+- its lizard core now
+
+## 0.14.0
+- no more advancements (for now)
+
+## 0.13.2
+- oak canopies dont spawn mobs in daytime, shade is back
+
+## 0.13.1
+- dark oak is yew now
+
+## 0.13.0
+- oak trees let light through
+
+## 0.12.0
+- stuff with durability goes broken instead of breaking
+- new settings screen
+- sparks when your tool is too weak
+- torchflowers glow
+- azaleas dont bonemeal into trees anymore
+- no "applies to" on smithing templates
+- sleeping shows tips instead of chat
+- recipe book tracking off
+- faster /locate and maps
+- some memory leak fixes
+- jungle wood is mahogany now
+
+## 0.11.6
+- more blocks dont float
+
+## 0.11.5
+- raw blocks too
+
+## 0.11.4
+- veins dont float in caves anymore
+
+## 0.11.3
+- less mud
+
+## 0.11.2
+- worldgen fixes actually apply now
+
+## 0.11.1
+- swamps and oases look less muddy
+- buffer tweaks
+
+## 0.11.0
+- jungles dont touch deserts anymore
+- new biomes in between
+
+## 0.10.2
+- less floaty terrain
+
+## 0.10.1
+- digesting foods just dont get eaten, no message or hand bob
+
+## 0.10.0
+- quills can find biomes too (or any biome / biome tag)
+- biome quills from cartographers and the wandering trader
+
+## 0.9.0
+- bread slices, cut bread on a cutting board. sandwiches and burgers use 2 now
+
+## 0.8.1
+- sandwiches are hearty again, so are stuffed potato and gnocchi
+
+## 0.8.0
+- travelers quill, cartographers sell them instead of explorer maps. it finds the structure and turns into a map
+- outpost quills at apprentice cartographers
+
+## 0.7.6
+- veggie omelet is wholesome
+
+## 0.7.5
+- more food group fixes, pasta and rice are invigorating, roasts are hearty
+
+## 0.7.4
+- pumpkin pie and pizza are invigorating
+
+## 0.7.3
+- dumplings are vegetable dumplings now
+
+## 0.7.2
+- raw ore blocks drop 9 raw ore now, cant cut them anymore
+
+## 0.7.1
+- food tooltips say what kind of food it is instead of regen speed
+- renamed the food group tags
+
+## 0.7.0
+- cant stack the same food group while its still digesting (melancholic hunger)
+- food group tags
+
+## 0.6.0
+- underground stone depends on the biome above now
+- terralith stone caves gone, their boulders n roots still show up sometimes
+- ores n veins work in the new stones
+
 ## 0.2.0
 - no more stronghold portal rooms
 - tool handle

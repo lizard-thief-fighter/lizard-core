@@ -1,0 +1,7 @@
+{
+  "values": [
+    "minecraft:oak_leaves",
+    { "id": "nomansland:autumnal_oak_leaves", "required": false },
+    { "id": "nomansland:walnut_leaves", "required": false }
+  ]
+}

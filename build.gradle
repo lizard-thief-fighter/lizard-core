@@ -17,11 +17,19 @@ neoForge {
         data { clientData() }
     }
     mods {
-        espresso_core { sourceSet(sourceSets.main) }
+        lizard_core { sourceSet(sourceSets.main) }
     }
 }
-repositories { mavenCentral() }
-dependencies { }
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { name = 'CaffeineMC'; url = 'https://maven.caffeinemc.net/releases' } }
+        filter { includeGroup 'net.caffeinemc' }
+    }
+}
+dependencies {
+    compileOnly 'net.caffeinemc:sodium-neoforge-mod:0.8.13+mc1.21.1'
+}
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 tasks.named('processResources').configure {
@@ -42,3 +50,5 @@ tasks.named('processResources').configure {
         expand(props)
     }
 }
+
+tasks.named('jar') { from('NOTICE') }
