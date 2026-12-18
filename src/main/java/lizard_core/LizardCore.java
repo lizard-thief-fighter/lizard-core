@@ -6,6 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -20,7 +22,8 @@ public final class LizardCore {
     public static final DeferredItem<Item> TOOL_HANDLE = ITEMS.registerSimpleItem("tool_handle");
     public static final DeferredItem<Item> BREAD_SLICE = ITEMS.registerSimpleItem("bread_slice");
 
-    public LizardCore(IEventBus modBus) {
+    public LizardCore(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.STARTUP, FeatureConfig.SPEC, Features.FILE);
         ITEMS.register(modBus);
         modBus.addListener(LizardCore::addToCreativeTabs);
         if (Features.on("food_groups")) FoodGroups.register(modBus);

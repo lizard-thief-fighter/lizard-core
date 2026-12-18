@@ -1,5 +1,8 @@
 # changelog
 
+## 0.17.1
+- config is config/lizard_core.toml now (old .properties gets carried over)
+
 ## 0.17.0
 - espresso stuff moved to its own packs, lizard core is just lizard core now
 - storage blocks and raw ore blocks stonecut 1 to 4, no more uncrafting them
