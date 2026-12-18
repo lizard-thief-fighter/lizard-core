@@ -6,10 +6,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "StrongholdPortalRoomMixin",
-    "ChunkGeneratorMixin",
-    "StructureMixin",
-    "StructureTemplateMixin",
-    "NoiseBasedChunkGeneratorMixin",
     "PackRepositoryMixin",
     "perf.BiomeSourceLocateMixin",
     "perf.ChunkGeneratorLocateMixin",
@@ -37,8 +33,6 @@
     "defaultRequire": 1
   },
   "client": [
-    "client.CreateWorldGameTabMixin",
-    "client.CreateWorldScreenMixin",
     "client.OptionsMixin",
     "client.options.PackAccessor",
     "client.options.OptionInstanceAccessor",

@@ -14,10 +14,6 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
 
     private static final Map<String, String> FEATURE = Map.ofEntries(
             Map.entry("StrongholdPortalRoomMixin", "no_stronghold_portal_room"),
-            Map.entry("ChunkGeneratorMixin", "fast_locate"),
-            Map.entry("StructureMixin", "world_modifiers"),
-            Map.entry("StructureTemplateMixin", "world_modifiers"),
-            Map.entry("NoiseBasedChunkGeneratorMixin", "base_stone"),
             Map.entry("perf.BiomeSourceLocateMixin", "fast_locate"),
             Map.entry("perf.ChunkGeneratorLocateMixin", "fast_locate"),
             Map.entry("perf.MapItemBiomePreviewMixin", "fast_locate"),
@@ -37,8 +33,6 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
             Map.entry("tweaks.AzaleaNoTreeMixin", "azalea_no_tree"),
             Map.entry("tweaks.MonsterSunlitLeavesMixin", "sunlit_leaves"),
             Map.entry("tweaks.NoAdvancementsMixin", "no_advancements"),
-            Map.entry("client.CreateWorldGameTabMixin", "world_modifiers"),
-            Map.entry("client.CreateWorldScreenMixin", "world_modifiers"),
             Map.entry("client.OptionsMixin", "default_options"),
             Map.entry("client.options.OptionsNameCaptureMixin", "settings_screen"),
             Map.entry("client.tweaks.ClientRecipeBookMixin", "no_recipe_book"),

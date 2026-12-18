@@ -1,9 +1,0 @@
-{
-  "values": [
-    "minecraft:jungle_pyramid",
-    {
-      "id": "betterjungletemples:jungle_temple",
-      "required": false
-    }
-  ]
-}
