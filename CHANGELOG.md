@@ -1,5 +1,14 @@
 # changelog
 
+## 0.17.0
+- espresso stuff moved to its own packs, lizard core is just lizard core now
+- storage blocks and raw ore blocks stonecut 1 to 4, no more uncrafting them
+- raw ore blocks drop themselves again
+- gristmill takes nml flowers and stuff, bountiful fares dyes work in create and fd
+- bunch of recipe tweaks are always on now
+- food groups split per mod
+- default options come from config/lizard_core/defaultoptions.txt
+
 ## 0.16.0
 - world modifiers are gone for now
 - quills too
