@@ -8,7 +8,6 @@
   },
   "enchantments": [
     "espresso:reactive",
-    "espresso:kinesis",
     "minecraft:piercing"
   ]
 }

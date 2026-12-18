@@ -1,5 +1,13 @@
 # changelog
 
+## 0.16.0
+- world modifiers are gone for now
+- quills too
+- no more sparks
+- base stone is a datapack thing now
+- kinesis is out
+- villages are normal again
+
 ## 0.15.0
 - its lizard core now
 

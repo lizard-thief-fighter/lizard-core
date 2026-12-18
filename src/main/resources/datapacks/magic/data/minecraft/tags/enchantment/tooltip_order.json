@@ -1,5 +1,5 @@
 {
-  "replace":true,
+  "replace": true,
   "values": [
     "minecraft:binding_curse",
     "minecraft:breach",
@@ -20,7 +20,6 @@
     "minecraft:frost_walker",
     "espresso:infestation",
     "minecraft:infinity",
-    "espresso:kinesis",
     "minecraft:knockback",
     "espresso:leaping",
     "minecraft:looting",
