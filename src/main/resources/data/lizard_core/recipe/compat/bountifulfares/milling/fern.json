@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:fern"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:green_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "green_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:green_dye"
+  },
+  "secondary_group": "green_dye"
+}

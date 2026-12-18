@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:warped_fungus"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:cyan_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "cyan_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:cyan_dye"
+  },
+  "secondary_group": "cyan_dye"
+}

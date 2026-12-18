@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "nomansland:seashells"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:bone_meal"
+  },
+  "primary_category": "materials",
+  "primary_group": "bone_meal",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:bone_meal"
+  },
+  "secondary_group": "bone_meal"
+}

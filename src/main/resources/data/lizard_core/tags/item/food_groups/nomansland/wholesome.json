@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "nomansland:honeyed_apple",
+      "required": false
+    },
+    {
+      "id": "nomansland:mashed_potatoes_with_mushrooms",
+      "required": false
+    },
+    {
+      "id": "nomansland:syruped_pear",
+      "required": false
+    },
+    {
+      "id": "nomansland:trail_mix",
+      "required": false
+    },
+    {
+      "id": "nomansland:witch_stew",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:charcoal"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:gray_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "gray_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:gray_dye"
+  },
+  "secondary_group": "gray_dye"
+}

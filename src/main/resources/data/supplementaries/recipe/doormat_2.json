@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supplementaries"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "111",
+    "111",
+    "   "
+  ],
+  "key": {
+    "1": {
+      "item": "farmersdelight:canvas"
+    }
+  },
+  "result": {
+    "id": "supplementaries:doormat",
+    "count": 2
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "nomansland:yellow_lupine"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:yellow_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "yellow_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:yellow_dye"
+  },
+  "secondary_group": "yellow_dye"
+}

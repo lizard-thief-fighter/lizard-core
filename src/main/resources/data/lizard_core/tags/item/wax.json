@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:honeycomb",
+    {
+      "id": "nomansland:resin",
+      "required": false
+    }
+  ]
+}

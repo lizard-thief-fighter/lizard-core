@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:pink_petals"
+    }
+  ],
+  "processing_time": 10,
+  "results": [
+    {
+      "chance": 0.25,
+      "id": "minecraft:pink_dye"
+    }
+  ]
+}

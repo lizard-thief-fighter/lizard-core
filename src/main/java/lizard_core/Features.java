@@ -27,10 +27,9 @@ public final class Features {
             "sleep_tips",
             "settings_screen",
             "default_options",
-            "leak_fixes",
-            "espresso_packs");
+            "leak_fixes");
 
-    private static final Set<String> OFF_BY_DEFAULT = Set.of("espresso_packs");
+    private static final Set<String> OFF_BY_DEFAULT = Set.of();
 
     private static Properties props;
 

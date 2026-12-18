@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(ServerAdvancementManager.class)
 public class NoAdvancementsMixin {
     @Unique
-    private static final Set<String> lizard_core$KEPT_NAMESPACES = Set.of("espresso", "lizard_core");
+    private static final Set<String> lizard_core$KEPT_NAMESPACES = Set.of("lizard_core");
 
     @WrapOperation(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
             at = @At(value = "INVOKE", target = "Lcom/google/common/collect/ImmutableMap$Builder;buildOrThrow()Lcom/google/common/collect/ImmutableMap;"))

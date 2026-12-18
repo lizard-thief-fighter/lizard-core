@@ -51,9 +51,9 @@ public final class FoodGroups {
     static final String[] NAMES = {"invigorating", "hearty", "wholesome"};
     private static final ChatFormatting[] COLORS = {ChatFormatting.YELLOW, ChatFormatting.RED, ChatFormatting.GREEN};
     private static final List<TagKey<Item>> TAGS = List.of(
-        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("espresso", NAMES[0])),
-        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("espresso", NAMES[1])),
-        TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("espresso", NAMES[2])));
+        TagKey.create(Registries.ITEM, LizardCore.id("food_groups/" + NAMES[0])),
+        TagKey.create(Registries.ITEM, LizardCore.id("food_groups/" + NAMES[1])),
+        TagKey.create(Registries.ITEM, LizardCore.id("food_groups/" + NAMES[2])));
     private static final String MHH_REGEN_LINE = "gui.melancholic_hunger.regeneration_tooltip.template";
 
     record Lock(int group, int food) {

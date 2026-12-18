@@ -5,7 +5,7 @@ import pathlib
 import re
 import sys
 
-NS = "espresso"
+NS = "lizard_core"
 errors: list[str] = []
 
 
@@ -13,9 +13,8 @@ def err(msg: str) -> None:
     errors.append(msg)
 
 
-DP = "src/main/resources/datapacks"
-RP = "src/main/resources/resourcepacks"
-STRICT_JSON = [DP, RP]
+DP = "src/main/resources/data"
+STRICT_JSON = [DP]
 
 
 def load_json_files(root: pathlib.Path) -> dict[pathlib.Path, object]:
@@ -35,10 +34,10 @@ def load_json_files(root: pathlib.Path) -> dict[pathlib.Path, object]:
 
 def defined_ids(dp_root: pathlib.Path) -> tuple[set[str], set[str], set[str]]:
     anything, tags, functions = set(), set(), set()
-    for p in dp_root.glob(f"*/data/{NS}/**/*"):
+    for p in dp_root.glob(f"{NS}/**/*"):
         if not p.is_file():
             continue
-        parts = p.relative_to(dp_root).parts[3:]
+        parts = p.relative_to(dp_root).parts[1:]
         stem = "/".join(parts).rsplit(".", 1)[0].split("/")
         for k in range(1, len(stem)):
             anything.add("/".join(stem[k:]))
@@ -68,7 +67,7 @@ def check_references(root: pathlib.Path, parsed: dict) -> None:
     dp_root = root / DP
     anything, tags, functions = defined_ids(dp_root)
     for p, data in parsed.items():
-        if dp_root not in p.parents and (root / RP) not in p.parents:
+        if dp_root not in p.parents:
             continue
         strings = []
         walk(data, [], None, strings)
@@ -92,9 +91,9 @@ FUNC_CALL = re.compile(r"\bfunction (#?)([a-z0-9_.-]+):([a-z0-9_./-]+)")
 def check_functions(root: pathlib.Path, parsed: dict) -> None:
     dp_root = root / DP
     defined = set()
-    for p in dp_root.glob("*/data/*/function/**/*.mcfunction"):
+    for p in dp_root.glob("*/function/**/*.mcfunction"):
         parts = p.relative_to(dp_root).parts
-        defined.add(f"{parts[2]}:{'/'.join(parts[4:])[:-len('.mcfunction')]}")
+        defined.add(f"{parts[0]}:{'/'.join(parts[2:])[:-len('.mcfunction')]}")
     checked_ns = {d.split(":")[0] for d in defined}
 
     def missing(fid: str) -> bool:
@@ -109,7 +108,7 @@ def check_functions(root: pathlib.Path, parsed: dict) -> None:
             fid, required = (v, True) if isinstance(v, str) else (v.get("id", ""), v.get("required", True))
             if required and not fid.startswith("#") and missing(fid):
                 err(f"{p.relative_to(root)}: function tag lists missing function {fid}")
-    for p in dp_root.glob("*/data/*/function/**/*.mcfunction"):
+    for p in dp_root.glob("*/function/**/*.mcfunction"):
         for n, line in enumerate(p.read_text().splitlines(), 1):
             for is_tag, ns, path in FUNC_CALL.findall(line):
                 if not is_tag and missing(f"{ns}:{path}"):

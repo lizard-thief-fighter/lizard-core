@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "nomansland:rose_vines"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:red_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "red_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:red_dye"
+  },
+  "secondary_group": "red_dye"
+}

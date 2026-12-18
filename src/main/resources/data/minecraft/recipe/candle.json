@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "tag": "c:fibers"
+    },
+    "#": {
+      "tag": "lizard_core:wax"
+    }
+  },
+  "pattern": [
+    " S ",
+    " # ",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:candle"
+  }
+}

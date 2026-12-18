@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:lapis_lazuli"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:blue_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "blue_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:blue_dye"
+  },
+  "secondary_group": "blue_dye"
+}

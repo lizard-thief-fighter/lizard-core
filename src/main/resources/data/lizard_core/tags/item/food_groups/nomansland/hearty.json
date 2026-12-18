@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "nomansland:cooked_billhook_bass",
+      "required": false
+    },
+    {
+      "id": "nomansland:cooked_frog_leg",
+      "required": false
+    },
+    {
+      "id": "nomansland:cooked_venison",
+      "required": false
+    },
+    {
+      "id": "nomansland:horse_steak",
+      "required": false
+    },
+    {
+      "id": "nomansland:salmon_and_pesto_gnocchi",
+      "required": false
+    },
+    {
+      "id": "nomansland:seared_venison",
+      "required": false
+    },
+    {
+      "id": "nomansland:stallion_strip",
+      "required": false
+    }
+  ]
+}

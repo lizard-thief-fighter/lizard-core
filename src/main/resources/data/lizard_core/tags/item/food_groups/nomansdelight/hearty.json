@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "nomansdelight:cooked_billhook_bass_slice",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:cooked_horse_cuts",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:cooked_venison_chop",
+      "required": false
+    }
+  ]
+}

@@ -23,7 +23,6 @@ public final class LizardCore {
     public LizardCore(IEventBus modBus) {
         ITEMS.register(modBus);
         modBus.addListener(LizardCore::addToCreativeTabs);
-        modBus.addListener(BuiltInPacks::register);
         if (Features.on("food_groups")) FoodGroups.register(modBus);
         if (Features.on("leak_fixes")) Leaks.register();
     }

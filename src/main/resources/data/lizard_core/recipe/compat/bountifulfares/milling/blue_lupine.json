@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "nomansland:blue_lupine"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:light_blue_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "light_blue_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:light_blue_dye"
+  },
+  "secondary_group": "light_blue_dye"
+}

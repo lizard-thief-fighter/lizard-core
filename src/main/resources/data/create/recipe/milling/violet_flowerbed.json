@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "nomansland:violet_flowerbed"
+    }
+  ],
+  "processing_time": 10,
+  "results": [
+    {
+      "chance": 0.25,
+      "id": "minecraft:magenta_dye"
+    }
+  ]
+}

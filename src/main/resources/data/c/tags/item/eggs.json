@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:turtle_egg",
+    {
+      "id": "nomansland:tortoise_egg",
+      "required": false
+    }
+  ]
+}

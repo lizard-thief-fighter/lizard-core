@@ -1,6 +1,7 @@
 package lizard_core.client.options;
 
 import com.google.gson.JsonParser;
+import lizard_core.client.DefaultOptions;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.client.KeyMapping;
@@ -10,6 +11,7 @@ import net.neoforged.neoforge.client.settings.KeyModifier;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -28,14 +30,15 @@ public final class PackDefaults {
         if (values == null) {
             values = new HashMap<>();
 
-            try (var in = PackDefaults.class.getResourceAsStream("/defaultoptions/options.txt")) {
-                if (in != null) {
-                    for (String line : new String(in.readAllBytes(), StandardCharsets.UTF_8).split("\\R")) {
+            var file = DefaultOptions.file();
+            if (Files.isRegularFile(file)) {
+                try {
+                    for (String line : Files.readString(file, StandardCharsets.UTF_8).split("\\R")) {
                         int split = line.indexOf(':');
                         if (split > 0) values.put(line.substring(0, split), line.substring(split + 1));
                     }
+                } catch (IOException ignored) {
                 }
-            } catch (IOException ignored) {
             }
         }
         return values;

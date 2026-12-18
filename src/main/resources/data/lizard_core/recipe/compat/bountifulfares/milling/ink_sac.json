@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "minecraft:ink_sac"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:black_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "black_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:black_dye"
+  },
+  "secondary_group": "black_dye"
+}

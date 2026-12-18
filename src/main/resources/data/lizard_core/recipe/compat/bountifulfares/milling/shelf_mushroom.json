@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bountifulfares"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "bountifulfares:milling",
+  "ingredient": {
+    "item": "nomansland:shelf_mushroom"
+  },
+  "primary": {
+    "count": 1,
+    "id": "minecraft:brown_dye"
+  },
+  "primary_category": "materials",
+  "primary_group": "brown_dye",
+  "secondary": {
+    "count": 1,
+    "id": "minecraft:brown_dye"
+  },
+  "secondary_group": "brown_dye"
+}

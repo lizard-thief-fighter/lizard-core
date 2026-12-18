@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oreganized_plumbum"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "oreganized:raw_lead"
+  },
+  "result": {
+    "id": "oreganized:raw_lead_block",
+    "count": 4
+  }
+}
