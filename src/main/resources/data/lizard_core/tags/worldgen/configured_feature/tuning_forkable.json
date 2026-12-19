@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "minecraft:amethyst_geode",
+      "required": false
+    },
+    {
+      "id": "nomansland:underground/quartzite_geode",
+      "required": false
+    },
+    {
+      "id": "nomansland:underground/nether_quartzite_geode",
+      "required": false
+    }
+  ]
+}

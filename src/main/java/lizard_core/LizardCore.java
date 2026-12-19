@@ -1,6 +1,13 @@
 package lizard_core;
 
+import lizard_core.data.FeatureCondition;
 import lizard_core.food.FoodGroups;
+import lizard_core.loot.RemoveDropsModifier;
+import lizard_core.mobs.MobTweaks;
+import com.mojang.serialization.MapCodec;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import lizard_core.perf.Leaks;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -22,9 +29,28 @@ public final class LizardCore {
     public static final DeferredItem<Item> TOOL_HANDLE = ITEMS.registerSimpleItem("tool_handle");
     public static final DeferredItem<Item> BREAD_SLICE = ITEMS.registerSimpleItem("bread_slice");
 
+    public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITIONS = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, MOD_ID);
+    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MOD_ID);
+
+    static {
+        CONDITIONS.register("feature", () -> FeatureCondition.CODEC);
+        LOOT_MODIFIERS.register("remove_drops", () -> RemoveDropsModifier.CODEC);
+    }
+
     public LizardCore(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.STARTUP, FeatureConfig.SPEC, Features.FILE);
         ITEMS.register(modBus);
+        CONDITIONS.register(modBus);
+        LOOT_MODIFIERS.register(modBus);
+        MobTweaks.register(modBus);
+        lizard_core.mining.Mining.register(modBus);
+        lizard_core.mobs.Spiders.register(modBus);
+        lizard_core.mobs.Weapons.register(modBus);
+        lizard_core.combat.Parrying.register(modBus);
+        lizard_core.combat.Hitboxes.register(modBus);
+        lizard_core.combat.EnemyProjectiles.register();
+        lizard_core.prospect.Prospecting.register(modBus);
+        lizard_core.tweaks.TweakEvents.register();
         modBus.addListener(LizardCore::addToCreativeTabs);
         if (Features.on("food_groups")) FoodGroups.register(modBus);
         if (Features.on("leak_fixes")) Leaks.register();
@@ -33,6 +59,10 @@ public final class LizardCore {
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(TOOL_HANDLE);
+        }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(lizard_core.prospect.Prospecting.PROSPECTING_KIT);
+            event.accept(lizard_core.prospect.Prospecting.TUNING_FORK);
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(BREAD_SLICE);

@@ -1,0 +1,52 @@
+{
+  "values": [
+    {
+      "id": "nomansland:andesite_strata_vein",
+      "required": false
+    },
+    {
+      "id": "nomansland:basalt_strata_vein",
+      "required": false
+    },
+    {
+      "id": "nomansland:coal_vein",
+      "required": false
+    },
+    {
+      "id": "nomansland:gold_vein_badlands",
+      "required": false
+    },
+    {
+      "id": "nomansland:granite_diorite_strata_vein",
+      "required": false
+    },
+    {
+      "id": "nomansland:higher_tuff_strata_vein",
+      "required": false
+    },
+    {
+      "id": "nomansland:siltstone_strata_vein_alchemist_ruins",
+      "required": false
+    },
+    {
+      "id": "nomansland:siltstone_strata_vein",
+      "required": false
+    },
+    {
+      "id": "nomansland:siltstone_strata_vein_sparse",
+      "required": false
+    },
+    {
+      "id": "nomansland:tuff_strata_vein",
+      "required": false
+    },
+    {
+      "id": "nomansland:tuff_strata_vein_sparse",
+      "required": false
+    },
+    {
+      "id": "nomansland:quartzite_strata_vein",
+      "required": false
+    }
+  ]
+}

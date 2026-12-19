@@ -49,6 +49,8 @@ def defined_ids(dp_root: pathlib.Path) -> tuple[set[str], set[str], set[str]]:
     return anything, tags, functions
 
 
+CODE_IDS = {"remove_drops", "feature"}
+
 REF = re.compile(rf"^(#?){NS}:([a-z0-9_./-]+)$")
 
 
@@ -76,6 +78,8 @@ def check_references(root: pathlib.Path, parsed: dict) -> None:
             if not m:
                 continue
             is_tag, rid = m.group(1) == "#", m.group(2)
+            if not is_tag and rid in CODE_IDS:
+                continue
             if path and path[-1] == "id" and isinstance(parent, dict) and "attribute" in parent:
                 continue
             if "tags" in p.parts and p.parts[p.parts.index("tags") + 1] == "function":

@@ -1,0 +1,6 @@
+{
+  "type": "lizard_core:remove_drops",
+  "conditions": [],
+  "entities": "minecraft:sheep",
+  "items": "#minecraft:wool"
+}

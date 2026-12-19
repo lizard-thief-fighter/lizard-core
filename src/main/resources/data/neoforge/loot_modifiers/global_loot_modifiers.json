@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "entries": [
+    "lizard_core:sheep_wool",
+    "lizard_core:iron_golem_iron",
+    "lizard_core:skeleton_arrows",
+    "lizard_core:zombie_drops",
+    "lizard_core:spider_eyes"
+  ]
+}

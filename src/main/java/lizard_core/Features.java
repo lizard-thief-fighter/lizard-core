@@ -34,6 +34,26 @@ public final class Features {
         DESCRIPTIONS.put("settings_screen", "Replaces the options screen with a single settings screen.");
         DESCRIPTIONS.put("default_options", "Copies config/lizard_core/defaultoptions.txt to options.txt on first launch.");
         DESCRIPTIONS.put("leak_fixes", "Fixes memory leaks in LambDynamicLights, No Man's Land and ModernFix.");
+        DESCRIPTIONS.put("loot_tables", "Removes drops listed in data/lizard_core/loot_modifiers (wool, golem iron, skeleton arrows, zombie drops, spider eyes) and equipment drops of #lizard_core:no_equipment_drops.");
+        DESCRIPTIONS.put("no_nether_portals", "Nether portals can't be lit.");
+        DESCRIPTIONS.put("sniping", "Lower gravity for arrows shot from bows and crossbows (see [sniping]).");
+        DESCRIPTIONS.put("arrow_drops", "Arrows that hit a mob can drop when it dies (see [arrow_drops]); #lizard_core:drops_normal_arrow drop as plain arrows.");
+        DESCRIPTIONS.put("adults_only", "Mobs in #lizard_core:no_babies spawn as adults.");
+        DESCRIPTIONS.put("creeper_rework", "Creeper explosions don't break blocks and spread glow lichen instead (see [creeper_rework]).");
+        DESCRIPTIONS.put("needs_tool", "Blocks in #lizard_core:needs_tool can't be broken without a correct tool (broken tools count as hands).");
+        DESCRIPTIONS.put("layered_mining_level", "Below sea level in the Overworld, tiered tools also can't harvest #lizard_core:depths/<tier tag> (e.g. depths/minecraft/incorrect_for_iron_tool).");
+        DESCRIPTIONS.put("explosion_mining_level", "Explosions from entities in the lizard_core:explosion_tier data map only break blocks their tier can mine.");
+        DESCRIPTIONS.put("spider_rework", "Spiders in #lizard_core:spider_rework shoot slowing webs at range (see [spider_rework]).");
+        DESCRIPTIONS.put("skeleton_rework", "Skeletons get 12 hp, swap to a stone sword up close and keep their distance otherwise (see [skeleton_rework]).");
+        DESCRIPTIONS.put("pillager_rework", "Pillagers fetch backup, swap to swords up close and split into melee/ranged squads (see [pillager_rework]).");
+        DESCRIPTIONS.put("parrying", "Right-click with a #lizard_core:parry_melee / parry_missile weapon to parry; melee parries stun and expose the attacker (see [parrying]).");
+        DESCRIPTIONS.put("full_hitboxes", "Living entity hit boxes for aiming, projectiles and melee reach are rounded up to whole blocks (min 1x1x1); overrides in the lizard_core:hitbox data map.");
+        DESCRIPTIONS.put("prospecting_kit", "Right-click stone with the prospecting kit to list the #lizard_core:prospectable features and No Man's Land veins of that biome.");
+        DESCRIPTIONS.put("tuning_fork", "Indexes #lizard_core:tuning_forkable features and veins as chunks generate; the tuning fork dings brighter the closer the nearest one is (offhand item with a lizard_core:tuner entry narrows it).");
+        DESCRIPTIONS.put("renames", "Display-name renames for wood types, items and mobs (see [renames]); dark oak is yew, jungle wood is mahogany.");
+        DESCRIPTIONS.put("projectile_speed", "Multipliers on player bow and crossbow shot speed (see [projectile_speed]).");
+        DESCRIPTIONS.put("arrow_damage", "Fixed bow, bow crit and crossbow arrow damage with no randomness (see [arrow_damage]).");
+        DESCRIPTIONS.put("bow_draw", "Bows need a minimum draw, are perfectly accurate and crit only in a short window after full draw (see [bow_draw]).");
     }
 
     private static Map<String, Boolean> early;

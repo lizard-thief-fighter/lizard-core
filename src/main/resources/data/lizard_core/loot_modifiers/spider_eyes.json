@@ -1,0 +1,9 @@
+{
+  "type": "lizard_core:remove_drops",
+  "conditions": [],
+  "entities": [
+    "minecraft:spider",
+    "minecraft:cave_spider"
+  ],
+  "items": "minecraft:spider_eye"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "lizard_core:remove_drops",
+  "conditions": [],
+  "entities": "minecraft:iron_golem",
+  "items": "minecraft:iron_ingot"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "lizard_core:remove_drops",
+  "conditions": [],
+  "entities": "#minecraft:skeletons",
+  "items": [
+    "minecraft:arrow",
+    "minecraft:tipped_arrow",
+    "minecraft:bow"
+  ]
+}

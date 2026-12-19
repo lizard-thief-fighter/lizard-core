@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "nomansland:coal_vein",
+      "required": false
+    },
+    {
+      "id": "nomansland:gold_vein_badlands",
+      "required": false
+    }
+  ]
+}

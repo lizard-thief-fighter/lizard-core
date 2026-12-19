@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "minecraft:ore_coal",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_coal_buried",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_iron",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_iron_small",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_gold",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_gold_buried",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_redstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_lapis",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_lapis_buried",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_copper_small",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_copper_large",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_emerald",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_nether_gold",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_quartz",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_ancient_debris_large",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_ancient_debris_small",
+      "required": false
+    },
+    {
+      "id": "minecraft:amethyst_geode",
+      "required": false
+    }
+  ]
+}

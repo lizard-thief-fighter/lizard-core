@@ -1,5 +1,46 @@
 # changelog
 
+## 0.23.0
+- prospecting kit shows its findings above the hotbar
+- under the hood cleanup for broken items, azaleas and smithing tooltips
+- dark oak is yew, jungle wood is mahogany, hoary is fig, lapisberries are blueberries, endermen are voiders, ender pearls, chests and eyes too (names only, works on modded wood too)
+
+## 0.22.0
+- prospecting kit: right click stone to see what ores and veins the biome has
+- tuning fork: resonates differently the closer you are to an amethyst or quartzite geode or a vein, hold something in your offhand to tune it
+- enemy projectiles are slower so you can dodge them (same arc, so they still aim right)
+- parried mobs still get knocked back
+- parrying uses the old sword block pose
+
+## 0.21.0
+- right click with a sword or axe to parry
+- parried guys get stunned and take extra damage, axes can still jump crit for a double crit
+- swords can knock arrows back
+- hitboxes are full blocks now
+
+## 0.20.0
+- spiders spit webs at you from range
+- skeletons have less health but pull out swords up close and keep their distance otherwise
+- pillagers go get their friends, pull swords up close and flank you in bigger groups
+- a pillager on its own runs off
+
+## 0.19.0
+- blocks can need the right tool to break at all
+- tools can be weaker underground (below sea level)
+- explosions can have mining levels too
+
+## 0.18.0
+- sheep dont drop wool, golems dont drop iron, skeletons dont drop arrows or bows, zombies dont drop anything, spiders dont drop eyes
+- no nether portals
+- arrows fly way flatter
+- arrows you shoot into mobs can come back when they die
+- no baby zombies
+- creepers dont blow up blocks anymore, they leave glow lichen
+- bows fire from 0.8s, dead accurate and crit for half a sec after full draw
+- bows do 5, 8 on crit, crossbows do 10, no more random damage
+- way more lichen
+- bow and crossbow arrow speed are configurable
+
 ## 0.17.1
 - config is config/lizard_core.toml now (old .properties gets carried over)
 

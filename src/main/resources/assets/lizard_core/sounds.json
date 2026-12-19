@@ -1,0 +1,26 @@
+{
+  "tuning_fork.far": {
+    "sounds": [
+      "minecraft:block/amethyst/resonate3"
+    ],
+    "subtitle": "subtitles.lizard_core.tuning_fork"
+  },
+  "tuning_fork.mid": {
+    "sounds": [
+      "minecraft:block/amethyst/resonate2"
+    ],
+    "subtitle": "subtitles.lizard_core.tuning_fork"
+  },
+  "tuning_fork.near": {
+    "sounds": [
+      "minecraft:block/amethyst/resonate1"
+    ],
+    "subtitle": "subtitles.lizard_core.tuning_fork"
+  },
+  "tuning_fork.close": {
+    "sounds": [
+      "minecraft:block/amethyst/resonate4"
+    ],
+    "subtitle": "subtitles.lizard_core.tuning_fork"
+  }
+}
