@@ -45,6 +45,9 @@ public final class Parrying {
     private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, LizardCore.MOD_ID);
     public static final DeferredHolder<MobEffect, MobEffect> STUNNED = EFFECTS.register("stunned", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xC8C8C8) {});
 
+    private static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, LizardCore.MOD_ID);
+    public static final Supplier<net.minecraft.sounds.SoundEvent> PARRY_SOUND = SOUNDS.register("parry", () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(LizardCore.id("parry")));
+
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, LizardCore.MOD_ID);
     private static final Supplier<AttachmentType<Long>> PARRY_UNTIL = ATTACHMENTS.register("parry_until", () -> AttachmentType.builder(() -> 0L).build());
     private static final Supplier<AttachmentType<Long>> EXPOSED_UNTIL = ATTACHMENTS.register("exposed_until", () -> AttachmentType.builder(() -> 0L).build());
@@ -55,6 +58,7 @@ public final class Parrying {
 
     public static void register(IEventBus modBus) {
         EFFECTS.register(modBus);
+        SOUNDS.register(modBus);
         ATTACHMENTS.register(modBus);
         if (!Features.on("parrying")) return;
         NeoForge.EVENT_BUS.addListener(Parrying::onRightClick);
@@ -89,7 +93,6 @@ public final class Parrying {
         if (player.level().isClientSide) return;
         player.setData(PARRY_UNTIL, player.level().getGameTime() + FeatureConfig.PARRY_WINDOW.get());
         player.getCooldowns().addCooldown(stack.getItem(), FeatureConfig.PARRY_COOLDOWN.get());
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.6F, 1.4F);
     }
 
     private static void onUseStart(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Start e) {
@@ -98,8 +101,8 @@ public final class Parrying {
 
     private static void success(Player player) {
         player.setData(PARRY_UNTIL, 0L);
-        player.getCooldowns().removeCooldown(player.getMainHandItem().getItem());
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.0F, 1.2F);
+        player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), FeatureConfig.PARRY_SUCCESS_COOLDOWN.get());
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), PARRY_SOUND.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
     private static void onIncomingDamage(LivingIncomingDamageEvent e) {

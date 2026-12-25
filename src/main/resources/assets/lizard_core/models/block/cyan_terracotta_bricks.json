@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "lizard_core:block/cyan_terracotta_bricks"
+  }
+}

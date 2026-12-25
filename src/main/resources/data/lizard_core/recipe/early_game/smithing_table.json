@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizard_core:feature",
+      "feature": "early_game"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lead"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "III",
+    "LPL",
+    "PPP"
+  ],
+  "result": {
+    "id": "minecraft:smithing_table",
+    "count": 1
+  }
+}

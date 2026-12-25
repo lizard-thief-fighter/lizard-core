@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizard_core:feature",
+      "feature": "early_game"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "M": {
+      "item": "minecraft:mud_bricks"
+    }
+  },
+  "pattern": [
+    "CC",
+    "MM"
+  ],
+  "result": {
+    "id": "minecraft:furnace",
+    "count": 1
+  }
+}

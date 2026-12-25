@@ -5,6 +5,12 @@
   "plugin": "lizard_core.LizardMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "tweaks.KilnBlockEntityMixin",
+    "tweaks.KilnMenuMixin",
+    "mining.FlintTierOresMixin",
+    "toolbelt.SlotPositionAccessor",
+    "toolbelt.MenuAddSlotInvoker",
+    "toolbelt.InventoryMenuMixin",
     "MobDropChanceAccessor",
     "StrongholdPortalRoomMixin",
     "perf.BiomeSourceLocateMixin",
@@ -44,13 +50,11 @@
     "defaultRequire": 1
   },
   "client": [
+    "client.toolbelt.InventoryScreenMixin",
+    "client.SmithingScreenMixin",
     "client.RenamesMixin",
     "client.combat.ParryPoseMixin",
     "client.OptionsMixin",
-    "client.options.PackAccessor",
-    "client.options.OptionInstanceAccessor",
-    "client.options.OptionsScreenAccessor",
-    "client.options.OptionsNameCaptureMixin",
     "client.tweaks.ClientRecipeBookMixin",
     "client.tweaks.InBedChatScreenTipsMixin",
     "client.tweaks.ChatComponentInBedMixin",

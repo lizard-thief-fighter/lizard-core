@@ -49,7 +49,7 @@ def defined_ids(dp_root: pathlib.Path) -> tuple[set[str], set[str], set[str]]:
     return anything, tags, functions
 
 
-CODE_IDS = {"remove_drops", "feature"}
+CODE_IDS = {"remove_drops", "feature", "tool_handle", "bread_slice", "prospecting_kit", "tuning_fork", "toolbelt", "mud_cob", "mud_brick", "firestarter"}
 
 REF = re.compile(rf"^(#?){NS}:([a-z0-9_./-]+)$")
 

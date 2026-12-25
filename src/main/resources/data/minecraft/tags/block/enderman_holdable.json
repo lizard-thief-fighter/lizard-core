@@ -3,10 +3,6 @@
   "values": [
     "#c:pumpkins",
     "minecraft:tnt",
-    "minecraft:melon",
-    {
-      "id": "bountifulfares:spongekin",
-      "required": false
-    }
+    "minecraft:melon"
   ]
 }

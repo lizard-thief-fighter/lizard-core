@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizard_core:feature",
+      "feature": "tool_rework"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "minecraft:golden_shovel"
+    }
+  ],
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  }
+}

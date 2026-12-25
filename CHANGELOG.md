@@ -1,5 +1,62 @@
 # changelog
 
+## 0.28.2
+- settings screen is gone, back to the normal options menu
+
+## 0.28.1
+- stony shores, beard moss colors and fallen logs moved to vulgate
+
+## 0.28.0
+- terracotta stairs, terracotta bricks and terracotta brick stairs, all 17 colors
+
+## 0.27.5
+- fallen trees are logs again, not all bark
+
+## 0.27.4
+- beard moss matches the leaves around it
+
+## 0.27.3
+- bye bountiful fares
+
+## 0.27.2
+- ham and cheese takes 2 bread slices, the porkchop one too
+
+## 0.27.1
+- virid wood (subterrous) is azalea wood
+
+## 0.27.0
+- smelting metal tools and armor gives the ingots back (most of them anyway)
+- tripwire hooks are just hooks, and you get one per craft
+
+## 0.26.3
+- new toolbelt recipe
+- shears are copper now
+
+## 0.26.2
+- parries are a bit louder
+
+## 0.26.1
+- firestarter takes a moment to get going now
+
+## 0.26.0
+- new early game: mud cob, mud bricks, firestarter, campfire glass, kiln, copper crafting table, blast furnace from bricks, lead smithing table
+- ores in stone can be mined with flint now
+- kilns wont take iron and theres no furnace recipe for it anymore, thats what the blast furnace is for
+- furnace is a kiln, bricks are clay bricks, stone is shale, deepslate is slate
+
+## 0.25.0
+- iron tools are made on the smithing table now
+- toolbelt: gives you a 3x3 crafting grid in your inventory, for keeps
+- smithing table got tidied up a bit
+
+## 0.24.0
+- flint tools and copper tools, new textures, names and recipes (wooden pickaxe/axe/hoe/spear are flint, stone tools are copper)
+- tool handles: wax, leather and a stick
+
+## 0.23.1
+- parries have their own sound now, and a short cooldown after landing one so you dont parry twice by accident
+- no mans land doesnt put silt and gravel on stony shores anymore
+
 ## 0.23.0
 - prospecting kit shows its findings above the hotbar
 - under the hood cleanup for broken items, azaleas and smithing tooltips

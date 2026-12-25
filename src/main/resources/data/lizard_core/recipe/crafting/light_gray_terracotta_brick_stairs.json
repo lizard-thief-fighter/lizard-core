@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lizard_core:light_gray_terracotta_bricks"
+    }
+  },
+  "result": {
+    "id": "lizard_core:light_gray_terracotta_brick_stairs",
+    "count": 4
+  }
+}

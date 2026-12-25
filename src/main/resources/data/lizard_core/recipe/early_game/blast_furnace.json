@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizard_core:feature",
+      "feature": "early_game"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "lizard_core:blast_bricks"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "S": {
+      "tag": "c:stones"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BFB",
+    "SSS"
+  ],
+  "result": {
+    "id": "minecraft:blast_furnace",
+    "count": 1
+  }
+}

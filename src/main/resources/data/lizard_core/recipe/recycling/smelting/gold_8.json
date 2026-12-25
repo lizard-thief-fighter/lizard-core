@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizard_core:feature",
+      "feature": "tool_rework"
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 400,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "minecraft:golden_chestplate"
+    }
+  ],
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 8
+  }
+}

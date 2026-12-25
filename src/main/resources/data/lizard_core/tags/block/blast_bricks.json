@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizard_core:feature",
+      "feature": "early_game"
+    }
+  ],
+  "values": [
+    "minecraft:bricks",
+    "minecraft:stone_bricks",
+    "minecraft:deepslate_bricks",
+    {
+      "id": "nomansland:coarse_bricks",
+      "required": false
+    },
+    {
+      "id": "supplementaries:ash_bricks",
+      "required": false
+    }
+  ]
+}

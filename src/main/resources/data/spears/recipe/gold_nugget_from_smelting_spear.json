@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "spears"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "lizard_core:feature",
+        "feature": "tool_rework"
+      }
+    }
+  ],
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "minecraft:golden_spear"
+    }
+  ],
+  "result": {
+    "id": "minecraft:gold_nugget"
+  }
+}

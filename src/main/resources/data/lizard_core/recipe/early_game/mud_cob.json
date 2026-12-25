@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizard_core:feature",
+      "feature": "early_game"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:mud"
+    },
+    {
+      "tag": "lizard_core:cob_binders"
+    }
+  ],
+  "result": {
+    "id": "lizard_core:mud_cob",
+    "count": 4
+  }
+}

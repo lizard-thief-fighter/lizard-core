@@ -1,5 +1,9 @@
 {
   "values": [
-    "#lizard_core:stone_types"
+    "#lizard_core:stone_types",
+    {
+      "id": "#lizard_core:blast_bricks",
+      "required": false
+    }
   ]
 }

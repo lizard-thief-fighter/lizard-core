@@ -31,7 +31,6 @@ public final class Features {
         DESCRIPTIONS.put("food_groups", "One food per group (#lizard_core:food_groups/*) while digesting. Needs Melancholic Hunger.");
         DESCRIPTIONS.put("smithing_tooltip_cleanup", "Hides the \"Applies to\" lines on smithing templates.");
         DESCRIPTIONS.put("sleep_tips", "Shows tips in bed instead of chat.");
-        DESCRIPTIONS.put("settings_screen", "Replaces the options screen with a single settings screen.");
         DESCRIPTIONS.put("default_options", "Copies config/lizard_core/defaultoptions.txt to options.txt on first launch.");
         DESCRIPTIONS.put("leak_fixes", "Fixes memory leaks in LambDynamicLights, No Man's Land and ModernFix.");
         DESCRIPTIONS.put("loot_tables", "Removes drops listed in data/lizard_core/loot_modifiers (wool, golem iron, skeleton arrows, zombie drops, spider eyes) and equipment drops of #lizard_core:no_equipment_drops.");
@@ -51,6 +50,10 @@ public final class Features {
         DESCRIPTIONS.put("prospecting_kit", "Right-click stone with the prospecting kit to list the #lizard_core:prospectable features and No Man's Land veins of that biome.");
         DESCRIPTIONS.put("tuning_fork", "Indexes #lizard_core:tuning_forkable features and veins as chunks generate; the tuning fork dings brighter the closer the nearest one is (offhand item with a lizard_core:tuner entry narrows it).");
         DESCRIPTIONS.put("renames", "Display-name renames for wood types, items and mobs (see [renames]); dark oak is yew, jungle wood is mahogany.");
+        DESCRIPTIONS.put("tool_rework", "Flint tools (wooden pickaxe/axe/hoe/spear) from flint, copper tools (stone tier) from copper + tool handles, iron tools on the smithing table, copper shears, one hook per craft, metal gear smelts back into ingots; vanilla recipes for those are off.");
+        DESCRIPTIONS.put("early_game", "Early-game chain: mud cob and mud bricks, firestarter, campfire glass and bottles, pebble cobblestone, 2x2 kiln (furnace) and crafting table, blast furnace from #lizard_core:blast_bricks, iron/lead smithing table; stone ores mine at flint tier and kilns refuse #lizard_core:kiln_refuses.");
+        DESCRIPTIONS.put("toolbelt", "The toolbelt item permanently gives a player a 3x3 crafting grid in their inventory (kept on death).");
+        DESCRIPTIONS.put("smithing_table_cleanup", "Smithing table: no template slot art or onboarding tooltips, titled \"Smithing\".");
         DESCRIPTIONS.put("projectile_speed", "Multipliers on player bow and crossbow shot speed (see [projectile_speed]).");
         DESCRIPTIONS.put("arrow_damage", "Fixed bow, bow crit and crossbow arrow damage with no randomness (see [arrow_damage]).");
         DESCRIPTIONS.put("bow_draw", "Bows need a minimum draw, are perfectly accurate and crit only in a short window after full draw (see [bow_draw]).");

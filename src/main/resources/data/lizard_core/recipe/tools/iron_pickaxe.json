@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizard_core:feature",
+      "feature": "tool_rework"
+    }
+  ],
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "lizard_core:tool_handle"
+  },
+  "base": {
+    "item": "minecraft:iron_ingot"
+  },
+  "addition": {
+    "item": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "minecraft:iron_pickaxe",
+    "count": 1
+  }
+}

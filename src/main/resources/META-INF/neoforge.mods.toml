@@ -38,13 +38,6 @@ ordering="AFTER"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
-modId="bountifulfares"
-type="optional"
-versionRange="[3.1,)"
-ordering="AFTER"
-side="BOTH"
-
-[[dependencies.${mod_id}]]
 modId="nomansland"
 type="optional"
 versionRange="[1.6,)"
@@ -107,6 +100,13 @@ versionRange="[5.0,)"
 ordering="AFTER"
 side="BOTH"
 
+
+[[dependencies.${mod_id}]]
+modId="spears"
+type="optional"
+versionRange="[1.8,)"
+ordering="AFTER"
+side="BOTH"
 
 [[mixins]]
 config="${mod_id}.mixins.json"

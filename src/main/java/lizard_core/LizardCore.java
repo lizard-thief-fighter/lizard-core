@@ -51,6 +51,9 @@ public final class LizardCore {
         lizard_core.combat.EnemyProjectiles.register();
         lizard_core.prospect.Prospecting.register(modBus);
         lizard_core.tweaks.TweakEvents.register();
+        lizard_core.tweaks.Toolbelt.register(modBus);
+        lizard_core.tweaks.EarlyGame.register();
+        lizard_core.blocks.Terracotta.register(modBus);
         modBus.addListener(LizardCore::addToCreativeTabs);
         if (Features.on("food_groups")) FoodGroups.register(modBus);
         if (Features.on("leak_fixes")) Leaks.register();
@@ -58,11 +61,18 @@ public final class LizardCore {
 
     private static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(lizard_core.tweaks.EarlyGame.MUD_COB);
+            event.accept(lizard_core.tweaks.EarlyGame.MUD_BRICK);
             event.accept(TOOL_HANDLE);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(lizard_core.tweaks.Toolbelt.TOOLBELT);
+            event.accept(lizard_core.tweaks.EarlyGame.FIRESTARTER);
             event.accept(lizard_core.prospect.Prospecting.PROSPECTING_KIT);
             event.accept(lizard_core.prospect.Prospecting.TUNING_FORK);
+        }
+        if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
+            lizard_core.blocks.Terracotta.BLOCKS.getEntries().forEach(b -> event.accept(b.get()));
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(BREAD_SLICE);

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:ores/iron",
+    "#c:raw_materials/iron",
+    "#c:storage_blocks/raw_iron",
+    {
+      "id": "create:crushed_raw_iron",
+      "required": false
+    }
+  ]
+}
