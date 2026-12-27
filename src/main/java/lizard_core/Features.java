@@ -24,7 +24,7 @@ public final class Features {
         DESCRIPTIONS.put("azalea_no_tree", "Bone meal doesn't grow azaleas into trees.");
         DESCRIPTIONS.put("sunlit_leaves", "No daytime monster spawns under #lizard_core:sunlit_leaves canopies.");
         DESCRIPTIONS.put("no_advancements", "Drops every advancement outside the lizard_core namespace.");
-        DESCRIPTIONS.put("no_recipe_book", "Turns off recipe unlocks and recipe book tracking.");
+        DESCRIPTIONS.put("no_recipe_book", "Turns off recipe unlocks and recipe book tracking, and hides the recipe book button.");
         DESCRIPTIONS.put("fast_locate", "Parallel /locate, structure locating and map biome previews.");
         DESCRIPTIONS.put("climate_cache", "Caches climate samples for repeated lookups.");
         DESCRIPTIONS.put("no_stronghold_portal_room", "Strongholds generate without the End portal room.");
@@ -34,6 +34,7 @@ public final class Features {
         DESCRIPTIONS.put("default_options", "Copies config/lizard_core/defaultoptions.txt to options.txt on first launch.");
         DESCRIPTIONS.put("leak_fixes", "Fixes memory leaks in LambDynamicLights, No Man's Land and ModernFix.");
         DESCRIPTIONS.put("loot_tables", "Removes drops listed in data/lizard_core/loot_modifiers (wool, golem iron, skeleton arrows, zombie drops, spider eyes) and equipment drops of #lizard_core:no_equipment_drops.");
+        DESCRIPTIONS.put("fresh_copper_drops", "Exposed, weathered and oxidized copper blocks (anything in neoforge:oxidizables) drop as their unoxidized version; waxed ones stay waxed.");
         DESCRIPTIONS.put("no_nether_portals", "Nether portals can't be lit.");
         DESCRIPTIONS.put("sniping", "Lower gravity for arrows shot from bows and crossbows (see [sniping]).");
         DESCRIPTIONS.put("arrow_drops", "Arrows that hit a mob can drop when it dies (see [arrow_drops]); #lizard_core:drops_normal_arrow drop as plain arrows.");
@@ -50,8 +51,12 @@ public final class Features {
         DESCRIPTIONS.put("prospecting_kit", "Right-click stone with the prospecting kit to list the #lizard_core:prospectable features and No Man's Land veins of that biome.");
         DESCRIPTIONS.put("tuning_fork", "Indexes #lizard_core:tuning_forkable features and veins as chunks generate; the tuning fork dings brighter the closer the nearest one is (offhand item with a lizard_core:tuner entry narrows it).");
         DESCRIPTIONS.put("renames", "Display-name renames for wood types, items and mobs (see [renames]); dark oak is yew, jungle wood is mahogany.");
-        DESCRIPTIONS.put("tool_rework", "Flint tools (wooden pickaxe/axe/hoe/spear) from flint, copper tools (stone tier) from copper + tool handles, iron tools on the smithing table, copper shears, one hook per craft, metal gear smelts back into ingots; vanilla recipes for those are off.");
-        DESCRIPTIONS.put("early_game", "Early-game chain: mud cob and mud bricks, firestarter, campfire glass and bottles, pebble cobblestone, 2x2 kiln (furnace) and crafting table, blast furnace from #lizard_core:blast_bricks, iron/lead smithing table; stone ores mine at flint tier and kilns refuse #lizard_core:kiln_refuses.");
+        DESCRIPTIONS.put("tool_rework", "Flint tools (wooden pickaxe/axe/hoe/spear) from flint, copper tools (stone tier) from copper + tool handles, iron tools on the smithing table, copper armor (chainmail) from copper, copper shears, one hook per craft, metal gear smelts back into ingots; vanilla recipes for those are off.");
+        DESCRIPTIONS.put("sconce_swap", "No Man's Land structures use Supplementaries sconces when both are installed.");
+        DESCRIPTIONS.put("adzes", "Hoes are adzes: they strip, scrape and unwax, which axes no longer do. They also mine as an axe, shovel and pickaxe of their tier at half speed.");
+        DESCRIPTIONS.put("portal_compasses", "Compasses point to the nearest known nether portal in the Nether and the nearest known end gateway in the End. Lodestone compasses are unchanged.");
+        DESCRIPTIONS.put("early_game", "Early-game chain: mud cob and mud bricks, firestarter, campfire glass and bottles, pebble cobblestone, 2x2 kiln (furnace) and crafting table, blast furnace from #lizard_core:blast_bricks, iron/lead smithing table, stone cauldron, copper tree tap; stone ores mine at flint tier and kilns refuse #lizard_core:kiln_refuses.");
+        DESCRIPTIONS.put("workstation_swap", "Extra workstation blocks for villager professions (see [workstation_swap]).");
         DESCRIPTIONS.put("toolbelt", "The toolbelt item permanently gives a player a 3x3 crafting grid in their inventory (kept on death).");
         DESCRIPTIONS.put("smithing_table_cleanup", "Smithing table: no template slot art or onboarding tooltips, titled \"Smithing\".");
         DESCRIPTIONS.put("projectile_speed", "Multipliers on player bow and crossbow shot speed (see [projectile_speed]).");

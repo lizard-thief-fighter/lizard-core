@@ -13,6 +13,11 @@ public final class Renames {
 
     private static List<Rule> rules() {
         List<Rule> out = new ArrayList<>();
+        if (Features.on("adzes")) {
+            out.add(new Rule("_hoe", List.of(), "Hoe", "Adze"));
+            out.add(new Rule("=subtitles.item.hoe.till", List.of(), "Hoe", "Adze"));
+        }
+        if (!Features.on("renames")) return out;
         for (String line : FeatureConfig.RENAME_RULES.get()) {
             String[] p = line.split("\\|", -1);
             if (p.length != 3 || p[0].isBlank() || p[1].isEmpty()) continue;
@@ -30,7 +35,6 @@ public final class Renames {
 
     public static Map<String, String> apply(Map<String, String> lang) {
         if (Features.on("smithing_table_cleanup") && lang.containsKey("container.upgrade")) lang.put("container.upgrade", "Smithing");
-        if (!Features.on("renames")) return lang;
         List<Rule> rules = rules();
         if (rules.isEmpty()) return lang;
         for (Rule r : rules) {

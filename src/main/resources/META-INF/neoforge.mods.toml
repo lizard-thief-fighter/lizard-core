@@ -41,7 +41,7 @@ side="BOTH"
 modId="nomansland"
 type="optional"
 versionRange="[1.6,)"
-ordering="NONE"
+ordering="AFTER"
 side="BOTH"
 
 [[dependencies.${mod_id}]]

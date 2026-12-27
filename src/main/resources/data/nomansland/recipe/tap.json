@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "lizard_core:feature",
+        "feature": "early_game"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:iron_nugget"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    " #",
+    "ii",
+    "i "
+  ],
+  "result": {
+    "id": "nomansland:tap",
+    "count": 1
+  }
+}

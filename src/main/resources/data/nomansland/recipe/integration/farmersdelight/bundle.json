@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "R": {
+      "tag": "c:ropes"
+    }
+  },
+  "pattern": [
+    "RRR",
+    "L L",
+    " L "
+  ],
+  "result": {
+    "id": "minecraft:bundle"
+  }
+}

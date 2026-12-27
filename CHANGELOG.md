@@ -1,5 +1,68 @@
 # changelog
 
+## 0.35.3
+- steps, vertical steps n vertical stairs are in the shape menu now
+
+## 0.35.2
+- cauldrons are stone, tree taps are copper
+- campfire has a shape now, 2 sticks over 2 logs
+- the stones tag is called stones again
+
+## 0.35.1
+- pebbles make cobble, not gravel
+
+## 0.35.0
+- villagers can work at any block you want, set it in the config
+
+## 0.34.0
+- copper knife is its own knife now, diamond knife is back to being diamond
+
+## 0.33.4
+- copper knife looks like a copper knife
+
+## 0.33.3
+- copper tools n armor use the real minecraft copper textures now, icons too
+
+## 0.33.2
+- the kiln looks like a kiln
+
+## 0.33.1
+- copper armor looks like copper when you wear it
+
+## 0.33.0
+- chainmail is copper armor now, made of copper and smelts back into it
+
+## 0.32.0
+- rubber, smelt some resin. belts, funnels, tunnels, spouts and tires take it or dried kelp
+
+## 0.31.2
+- any rope works in no man's land recipes and the safety net
+- no man's land structures use supplementaries sconces
+- crank is redstone crank, hand crank is mechanical crank
+
+## 0.31.1
+- adzes take timber frames off, and strip/scrape from dispensers (supplementaries)
+
+## 0.31.0
+- compasses work in the nether and the end: nearest nether portal, nearest end gateway
+
+## 0.30.2
+- no more placing torches mid fight, offhand does nothing while you hold a sword or axe
+- longer cooldown after a good parry
+
+## 0.30.1
+- shovels make paths again, adzes don't
+
+## 0.30.0
+- hoes are adzes now. they strip, scrape and make paths (sneak for paths), axes and shovels don't
+- adzes also mine like an axe, shovel or pickaxe, half as fast
+
+## 0.29.1
+- recipe book button is gone too
+
+## 0.29.0
+- old copper drops as fresh copper, create's too. waxed stays waxed
+
 ## 0.28.2
 - settings screen is gone, back to the normal options menu
 

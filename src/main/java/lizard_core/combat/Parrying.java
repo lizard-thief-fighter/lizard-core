@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
@@ -62,6 +64,10 @@ public final class Parrying {
         ATTACHMENTS.register(modBus);
         if (!Features.on("parrying")) return;
         NeoForge.EVENT_BUS.addListener(Parrying::onRightClick);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Parrying::onOffhandItem);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Parrying::onOffhandBlock);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Parrying::onOffhandEntity);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Parrying::onOffhandEntitySpecific);
         NeoForge.EVENT_BUS.addListener(Parrying::onUseStart);
         NeoForge.EVENT_BUS.addListener(Parrying::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(Parrying::onProjectileImpact);
@@ -93,6 +99,34 @@ public final class Parrying {
         if (player.level().isClientSide) return;
         player.setData(PARRY_UNTIL, player.level().getGameTime() + FeatureConfig.PARRY_WINDOW.get());
         player.getCooldowns().addCooldown(stack.getItem(), FeatureConfig.PARRY_COOLDOWN.get());
+    }
+
+    private static boolean offhandBlocked(PlayerInteractEvent e) {
+        return e.getHand() == InteractionHand.OFF_HAND && parryWeapon(e.getEntity().getMainHandItem());
+    }
+
+    private static void onOffhandItem(PlayerInteractEvent.RightClickItem e) {
+        if (!offhandBlocked(e)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.FAIL);
+    }
+
+    private static void onOffhandBlock(PlayerInteractEvent.RightClickBlock e) {
+        if (!offhandBlocked(e)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.FAIL);
+    }
+
+    private static void onOffhandEntity(PlayerInteractEvent.EntityInteract e) {
+        if (!offhandBlocked(e)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.FAIL);
+    }
+
+    private static void onOffhandEntitySpecific(PlayerInteractEvent.EntityInteractSpecific e) {
+        if (!offhandBlocked(e)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.FAIL);
     }
 
     private static void onUseStart(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Start e) {

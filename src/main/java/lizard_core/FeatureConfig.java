@@ -35,6 +35,7 @@ public final class FeatureConfig {
     public static final ModConfigSpec.IntValue PARRY_WINDOW;
     public static final ModConfigSpec.IntValue KIT_COOLDOWN;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> RENAME_RULES;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> WORKSTATION_RULES;
     public static final ModConfigSpec.IntValue FORK_COOLDOWN;
     public static final ModConfigSpec.IntValue FORK_RADIUS;
     public static final ModConfigSpec.IntValue PARRY_COOLDOWN;
@@ -126,7 +127,7 @@ public final class FeatureConfig {
         b.push("parrying");
         PARRY_WINDOW = b.comment("Ticks a parry stays active after right-clicking.").defineInRange("window_ticks", 6, 1, 100);
         PARRY_COOLDOWN = b.comment("Item cooldown after a parry attempt.").defineInRange("cooldown_ticks", 20, 0, 600);
-        PARRY_SUCCESS_COOLDOWN = b.comment("Shorter cooldown that replaces it after a successful parry, so you don't parry again by accident.").defineInRange("success_cooldown_ticks", 5, 0, 600);
+        PARRY_SUCCESS_COOLDOWN = b.comment("Shorter cooldown that replaces it after a successful parry, so you don't parry again by accident.").defineInRange("success_cooldown_ticks", 10, 0, 600);
         PARRY_STUN = b.comment("Ticks a parried melee attacker is stunned: mobs can't move or attack, players can't attack or parry.").defineInRange("stun_ticks", 10, 0, 600);
         PARRY_EXPOSED_GRACE = b.comment("Extra ticks after the stun in which the next hit on the attacker still gets the parry crit.").defineInRange("exposed_grace_ticks", 10, 0, 600);
         PARRY_CRIT_BONUS = b.comment("Damage bonus for hitting a parried attacker (0.5 = +50%).").defineInRange("parry_crit_bonus", 0.5, 0.0, 10.0);
@@ -142,7 +143,12 @@ public final class FeatureConfig {
 
         b.push("renames");
         RENAME_RULES = b.comment("Display-name renames as \"id_token|From|To\". Applies to block/item/entity lang keys containing _id_token (biome and structure names untouched).")
-                .defineListAllowEmpty("rules", java.util.List.of("dark_oak|Dark Oak|Yew", "jungle|Jungle|Mahogany", "enderman|Enderman|Voider", "ender_pearl|Ender Pearl|Voider Pearl", "ender_chest|Ender Chest|Voider Chest", "ender_eye|Eye of Ender|Eye of the Void", "eye_of_ender|Eye of Ender|Eye of the Void", "wooden_pickaxe|Wooden|Flint", "wooden_axe|Wooden|Flint", "wooden_hoe|Wooden|Flint", "wooden_spear|Wooden|Flint", "stone_pickaxe|Stone|Copper", "stone_axe|Stone|Copper", "stone_hoe|Stone|Copper", "stone_shovel|Stone|Copper", "stone_sword|Stone|Copper", "stone_spear|Stone|Copper", "=block.minecraft.furnace|Furnace|Kiln", "=container.furnace|Furnace|Kiln", "=item.minecraft.brick|Brick|Clay Brick", "=block.minecraft.bricks|Bricks|Clay Bricks", "=block.minecraft.brick_slab|Brick|Clay Brick", "=block.minecraft.brick_stairs|Brick|Clay Brick", "=block.minecraft.brick_wall|Brick|Clay Brick", "stone!end_stone|Stone|Shale", "deepslate|Deepslate|Slate", "=block.minecraft.tripwire_hook|Tripwire Hook|Hook", "virid|Virid|Azalea"), () -> "token|From|To", o -> o instanceof String);
+                .defineListAllowEmpty("rules", java.util.List.of("dark_oak|Dark Oak|Yew", "jungle|Jungle|Mahogany", "enderman|Enderman|Voider", "ender_pearl|Ender Pearl|Voider Pearl", "ender_chest|Ender Chest|Voider Chest", "ender_eye|Eye of Ender|Eye of the Void", "eye_of_ender|Eye of Ender|Eye of the Void", "wooden_pickaxe|Wooden|Flint", "wooden_axe|Wooden|Flint", "wooden_hoe|Wooden|Flint", "wooden_spear|Wooden|Flint", "stone_pickaxe|Stone|Copper", "stone_axe|Stone|Copper", "stone_hoe|Stone|Copper", "stone_shovel|Stone|Copper", "stone_sword|Stone|Copper", "stone_spear|Stone|Copper", "=block.minecraft.furnace|Furnace|Kiln", "=container.furnace|Furnace|Kiln", "=item.minecraft.brick|Brick|Clay Brick", "=block.minecraft.bricks|Bricks|Clay Bricks", "=block.minecraft.brick_slab|Brick|Clay Brick", "=block.minecraft.brick_stairs|Brick|Clay Brick", "=block.minecraft.brick_wall|Brick|Clay Brick", "stone!end_stone!c_stones|Stone|Shale", "deepslate|Deepslate|Slate", "=block.minecraft.tripwire_hook|Tripwire Hook|Hook", "virid|Virid|Azalea", "=block.supplementaries.crank|Crank|Redstone Crank", "=block.create.hand_crank|Hand Crank|Mechanical Crank", "=item.minecraft.chainmail_helmet|Chainmail|Copper", "=item.minecraft.chainmail_chestplate|Chainmail|Copper", "=item.minecraft.chainmail_leggings|Chainmail|Copper", "=item.minecraft.chainmail_boots|Chainmail|Copper"), () -> "token|From|To", o -> o instanceof String);
+        b.pop();
+
+        b.push("workstation_swap");
+        WORKSTATION_RULES = b.comment("Extra workstations as \"profession|block\", e.g. \"minecraft:fletcher|minecraft:crafting_table\". The original workstation keeps working. Blocks that are already a workstation or other point of interest are skipped with a warning in the log.")
+                .defineListAllowEmpty("rules", java.util.List.<String>of(), () -> "minecraft:fletcher|minecraft:crafting_table", o -> o instanceof String);
         b.pop();
 
         SPEC = b.build();

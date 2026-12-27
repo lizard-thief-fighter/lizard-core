@@ -41,6 +41,13 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
             Map.entry("tweaks.BowSpreadMixin", "bow_draw"),
             Map.entry("tweaks.ArrowDamageMixin", "arrow_damage"),
             Map.entry("tweaks.SkeletonBowGoalMixin", "skeleton_rework"),
+            Map.entry("tweaks.AdzeMixin", "adzes"),
+            Map.entry("tweaks.StructureSconceMixin", "sconce_swap"),
+            Map.entry("tweaks.TimberFrameAdzeMixin", "adzes"),
+            Map.entry("tweaks.DispenserAdzeRegisterMixin", "adzes"),
+            Map.entry("tweaks.DispenserAdzeUseMixin", "adzes"),
+            Map.entry("tweaks.PortalChangeMixin", "portal_compasses"),
+            Map.entry("tweaks.AxeAbilitiesMixin", "adzes"),
             Map.entry("combat.ProjectileUtilHitboxMixin", "full_hitboxes"),
             Map.entry("combat.InteractHitboxMixin", "full_hitboxes"),
             Map.entry("combat.MobReachHitboxMixin", "full_hitboxes"),
@@ -61,6 +68,9 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
     private static final Map<String, String> NEEDS = Map.of(
             "tweaks.PathMakingBrokenToolMixin", "nomansland",
             "tweaks.CuttingBoardBrokenToolMixin", "farmersdelight",
+            "tweaks.TimberFrameAdzeMixin", "supplementaries",
+            "tweaks.DispenserAdzeRegisterMixin", "supplementaries",
+            "tweaks.DispenserAdzeUseMixin", "supplementaries",
             "prospect.OreVeinIndexMixin", "nomansland",
             "client.tweaks.LambDynLightsEngineMixin", "lambdynlights",
             "client.tweaks.LambDynLightsToClearMixin", "lambdynlights");

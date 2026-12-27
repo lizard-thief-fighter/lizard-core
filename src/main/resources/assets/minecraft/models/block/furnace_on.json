@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "lizard_core:block/kiln_back",
+    "north": "lizard_core:block/kiln_front_on",
+    "south": "lizard_core:block/kiln_back",
+    "east": "lizard_core:block/kiln_left",
+    "west": "lizard_core:block/kiln_right",
+    "up": "lizard_core:block/kiln_top_on",
+    "down": "lizard_core:block/kiln_bottom"
+  },
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        135,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

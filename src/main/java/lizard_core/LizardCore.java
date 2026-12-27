@@ -2,6 +2,7 @@ package lizard_core;
 
 import lizard_core.data.FeatureCondition;
 import lizard_core.food.FoodGroups;
+import lizard_core.loot.FreshCopperModifier;
 import lizard_core.loot.RemoveDropsModifier;
 import lizard_core.mobs.MobTweaks;
 import com.mojang.serialization.MapCodec;
@@ -35,6 +36,7 @@ public final class LizardCore {
     static {
         CONDITIONS.register("feature", () -> FeatureCondition.CODEC);
         LOOT_MODIFIERS.register("remove_drops", () -> RemoveDropsModifier.CODEC);
+        LOOT_MODIFIERS.register("fresh_copper", () -> FreshCopperModifier.CODEC);
     }
 
     public LizardCore(IEventBus modBus, ModContainer container) {
@@ -53,6 +55,11 @@ public final class LizardCore {
         lizard_core.tweaks.TweakEvents.register();
         lizard_core.tweaks.Toolbelt.register(modBus);
         lizard_core.tweaks.EarlyGame.register();
+        lizard_core.tweaks.Rubber.register();
+        lizard_core.tweaks.CopperKnife.register();
+        lizard_core.tweaks.Adzes.register(modBus);
+        lizard_core.tweaks.PortalCompass.register(modBus);
+        lizard_core.tweaks.Workstations.register(modBus);
         lizard_core.blocks.Terracotta.register(modBus);
         modBus.addListener(LizardCore::addToCreativeTabs);
         if (Features.on("food_groups")) FoodGroups.register(modBus);
@@ -64,9 +71,11 @@ public final class LizardCore {
             event.accept(lizard_core.tweaks.EarlyGame.MUD_COB);
             event.accept(lizard_core.tweaks.EarlyGame.MUD_BRICK);
             event.accept(TOOL_HANDLE);
+            event.accept(lizard_core.tweaks.Rubber.RUBBER);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(lizard_core.tweaks.Toolbelt.TOOLBELT);
+            if (lizard_core.tweaks.CopperKnife.COPPER_KNIFE != null) event.accept(lizard_core.tweaks.CopperKnife.COPPER_KNIFE);
             event.accept(lizard_core.tweaks.EarlyGame.FIRESTARTER);
             event.accept(lizard_core.prospect.Prospecting.PROSPECTING_KIT);
             event.accept(lizard_core.prospect.Prospecting.TUNING_FORK);
