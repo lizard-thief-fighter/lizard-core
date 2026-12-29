@@ -1,5 +1,11 @@
 # changelog
 
+## 0.40.1
+- flowing water washes away glow lichen and pebbles (`lizardcore:washes_away`)
+
+## 0.40.0
+- scroll to zoom w/ the spyglass, up to 100x. no crosshair while you look through it, smooth camera is in the config
+
 ## 0.39.12
 - players have their normal hitbox again
 - `lizardcore:hitbox` entries can leave out width or height to keep the vanilla one

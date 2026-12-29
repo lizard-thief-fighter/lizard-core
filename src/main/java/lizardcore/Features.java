@@ -26,7 +26,7 @@ public final class Features {
     static final Map<String, String> DESCRIPTIONS = new LinkedHashMap<>();
 
     private static final Map<String, String> CATEGORY = new LinkedHashMap<>();
-    private static final Set<String> HAS_SETTINGS = Set.of("parrying", "bow_draw", "arrow_damage", "projectile_speed", "sniping", "arrow_drops", "skeleton_rework", "pillager_rework", "spider_rework", "creeper_rework", "needs_tool", "layered_mining_level", "explosion_mining_level", "prospecting_kit", "tuning_fork", "no_fluid_climbing", "fall_damage", "workstation_swap", "renames");
+    private static final Set<String> HAS_SETTINGS = Set.of("parrying", "bow_draw", "arrow_damage", "projectile_speed", "sniping", "arrow_drops", "skeleton_rework", "pillager_rework", "spider_rework", "creeper_rework", "needs_tool", "layered_mining_level", "explosion_mining_level", "prospecting_kit", "tuning_fork", "no_fluid_climbing", "fall_damage", "workstation_swap", "renames", "spyglass");
 
     static {
         feature("combat", "parrying", "right click w/ #lizardcore:parry_melee / parry_missile weapon to block\nstun on parry, crit afterwards if timed well\nswords can parry arrows, taking the projectile");
@@ -56,6 +56,7 @@ public final class Features {
         feature("tools", "prospecting_kit", "right click stone to list the biome's #lizardcore:prospectable and no man's land veins");
         feature("tools", "tuning_fork", "dings brighter the closer the nearest #lizardcore:tuning_forkable or vein is\noffhand item w/ a lizardcore:tuner entry narrows it down");
         feature("tools", "portal_compasses", "point to the nearest known nether portal in the nether, end gateway in the end");
+        feature("tools", "spyglass", "scroll to zoom, back to 10x each time you raise it");
 
         feature("crafting", "tool_rework", "flint tools (wooden) from flint\ncopper tools (stone) from copper + tool handles\niron tools on the smithing table\ncopper armor (chainmail) and shears from copper\none hook per craft\nvanilla recipes for these are off");
         feature("crafting", "early_game", "mud cob, mud bricks, firestarter, campfire glass and bottles\npebble cobblestone, 2x2 kiln (furnace) and crafting table\nblast furnace from #lizardcore:blast_bricks\niron/lead smithing table, stone cauldron, copper tree tap\nstone ores mine at flint tier, kilns refuse #lizardcore:kiln_refuses");
@@ -70,6 +71,7 @@ public final class Features {
 
         feature("world", "fresh_copper_drops", "weathered copper drops unweathered, waxed stays waxed");
         feature("world", "placed_fluids_fall", "from buckets, until something holds them");
+        feature("world", "wash_away", "flowing water breaks #lizardcore:washes_away");
         feature("world", "no_torch_placing", "#lizardcore:unplaceable_torches");
         feature("world", "torchflower_light", null);
         feature("world", "azalea_no_tree", null);

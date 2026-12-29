@@ -42,6 +42,10 @@ public final class FeatureConfig {
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> WORKSTATION_RULES;
     public static final ModConfigSpec.IntValue FORK_COOLDOWN;
     public static final ModConfigSpec.IntValue FORK_RADIUS;
+    public static final ModConfigSpec.DoubleValue SPYGLASS_MAX_ZOOM;
+    public static final ModConfigSpec.DoubleValue SPYGLASS_SCROLL_STEP;
+    public static final ModConfigSpec.BooleanValue SPYGLASS_SMOOTH_CAMERA;
+    public static final ModConfigSpec.BooleanValue SPYGLASS_HIDE_CROSSHAIR;
     public static final ModConfigSpec.IntValue PARRY_RECOVERY;
     public static final ModConfigSpec.IntValue PARRY_STUN;
     public static final ModConfigSpec.IntValue PARRY_EXPOSED_GRACE;
@@ -160,6 +164,13 @@ public final class FeatureConfig {
         b.push(Features.path("tuning_fork"));
         FORK_COOLDOWN = b.comment("ticks").defineInRange("cooldown", 20, 0, 6000);
         FORK_RADIUS = b.comment("blocks, the ding changes at 4, 16 and 32 chunks").defineInRange("radius", 1024, 16, 4096);
+        b.pop(2);
+
+        b.push(Features.path("spyglass"));
+        SPYGLASS_MAX_ZOOM = b.comment("vanilla is 10").defineInRange("max_zoom", 100.0, 10.0, 1000.0);
+        SPYGLASS_SCROLL_STEP = b.comment("0.2 = 20% per notch").defineInRange("scroll_step", 0.2, 0.01, 1.0);
+        SPYGLASS_SMOOTH_CAMERA = b.define("smooth_camera", false);
+        SPYGLASS_HIDE_CROSSHAIR = b.define("hide_crosshair", true);
         b.pop(2);
 
         b.push(Features.path("renames"));

@@ -43,6 +43,7 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
             Map.entry("tweaks.FluidClimbingMixin", "no_fluid_climbing"),
             Map.entry("tweaks.BucketPlacingMixin", "placed_fluids_fall"),
             Map.entry("tweaks.PlacedFluidMixin", "placed_fluids_fall"),
+            Map.entry("tweaks.WashAwayMixin", "wash_away"),
             Map.entry("client.tweaks.DebugKeysMixin", "no_debug_screen"),
             Map.entry("client.tweaks.DebugScreenMixin", "no_debug_screen"),
             Map.entry("tweaks.TimberFrameAdzeMixin", "adzes"),

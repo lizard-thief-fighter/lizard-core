@@ -1,0 +1,6 @@
+{
+  "values": [
+    "minecraft:glow_lichen",
+    { "id": "nomansland:pebbles", "required": false }
+  ]
+}

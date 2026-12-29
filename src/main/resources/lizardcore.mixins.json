@@ -34,6 +34,7 @@
     "tweaks.FluidClimbingMixin",
     "tweaks.BucketPlacingMixin",
     "tweaks.PlacedFluidMixin",
+    "tweaks.WashAwayMixin",
     "tweaks.TimberFrameAdzeMixin",
     "tweaks.DispenserAdzeRegisterMixin",
     "tweaks.DispenserAdzeUseMixin",
