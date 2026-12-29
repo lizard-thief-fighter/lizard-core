@@ -41,12 +41,13 @@ public final class Features {
         DESCRIPTIONS.put("adults_only", "Mobs in #lizard_core:no_babies spawn as adults.");
         DESCRIPTIONS.put("creeper_rework", "Creeper explosions don't break blocks and spread glow lichen instead (see [creeper_rework]).");
         DESCRIPTIONS.put("needs_tool", "Blocks in #lizard_core:needs_tool can't be broken without a correct tool (broken tools count as hands).");
-        DESCRIPTIONS.put("layered_mining_level", "Below sea level in the Overworld, tiered tools also can't harvest #lizard_core:depths/<tier tag> (e.g. depths/minecraft/incorrect_for_iron_tool).");
+        DESCRIPTIONS.put("layered_mining_level", "Below y 20 in the Overworld (see [layered_mining_level]), tiered tools also can't harvest #lizard_core:depths/<tier tag> (e.g. depths/minecraft/incorrect_for_iron_tool).");
+        DESCRIPTIONS.put("drill_mining_level", "Create drills (#lizard_core:iron_tier_drills and drills on contraptions) only break what an iron pickaxe can. Needs Create.");
         DESCRIPTIONS.put("explosion_mining_level", "Explosions from entities in the lizard_core:explosion_tier data map only break blocks their tier can mine.");
         DESCRIPTIONS.put("spider_rework", "Spiders in #lizard_core:spider_rework shoot slowing webs at range (see [spider_rework]).");
-        DESCRIPTIONS.put("skeleton_rework", "Skeletons get 12 hp, swap to a stone sword up close and keep their distance otherwise (see [skeleton_rework]).");
+        DESCRIPTIONS.put("skeleton_rework", "Skeletons get 12 hp, swap to a stone sword up close or when hit and keep their distance otherwise (see [skeleton_rework]).");
         DESCRIPTIONS.put("pillager_rework", "Pillagers fetch backup, swap to swords up close and split into melee/ranged squads (see [pillager_rework]).");
-        DESCRIPTIONS.put("parrying", "Right-click with a #lizard_core:parry_melee / parry_missile weapon to parry; melee parries stun and expose the attacker (see [parrying]).");
+        DESCRIPTIONS.put("parrying", "Hold right-click with a #lizard_core:parry_melee / parry_missile weapon to block; hits are parried, stunning the attacker or deflecting the projectile, with a bonus for good timing (see [parrying]).");
         DESCRIPTIONS.put("full_hitboxes", "Living entity hit boxes for aiming, projectiles and melee reach are rounded up to whole blocks (min 1x1x1); overrides in the lizard_core:hitbox data map.");
         DESCRIPTIONS.put("prospecting_kit", "Right-click stone with the prospecting kit to list the #lizard_core:prospectable features and No Man's Land veins of that biome.");
         DESCRIPTIONS.put("tuning_fork", "Indexes #lizard_core:tuning_forkable features and veins as chunks generate; the tuning fork dings brighter the closer the nearest one is (offhand item with a lizard_core:tuner entry narrows it).");

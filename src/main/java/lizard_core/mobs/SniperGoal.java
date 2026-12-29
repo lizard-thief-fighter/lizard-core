@@ -1,6 +1,7 @@
 package lizard_core.mobs;
 
 import java.util.EnumSet;
+import lizard_core.FeatureConfig;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -97,7 +98,7 @@ public class SniperGoal extends Goal {
         seeTime = seen ? Math.max(1, seeTime + 1) : Math.min(-1, seeTime - 1);
         mob.getLookControl().setLookAt(t, 30, 30);
 
-        double close = lizard_core.FeatureConfig.SKELETON_BOW_RANGE.get();
+        double close = Squads.skeleton(mob.getType()) ? FeatureConfig.SKELETON_FLEE_RANGE.get() : 0;
         closeTime = d <= close * close ? closeTime + 1 : 0;
         if (mode == Mode.BACKOFF) {
             if (d >= SAFE * SAFE || mob.getNavigation().isDone()) mode = Mode.SHOOT;

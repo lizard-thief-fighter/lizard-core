@@ -36,11 +36,12 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
             Map.entry("tweaks.KilnBlockEntityMixin", "early_game"),
             Map.entry("tweaks.KilnMenuMixin", "early_game"),
             Map.entry("mining.FlintTierOresMixin", "early_game"),
+            Map.entry("mining.DrillTierMixin", "drill_mining_level"),
+            Map.entry("mining.ContraptionDrillTierMixin", "drill_mining_level"),
             Map.entry("client.toolbelt.InventoryScreenMixin", "toolbelt"),
             Map.entry("client.SmithingScreenMixin", "smithing_table_cleanup"),
             Map.entry("tweaks.BowSpreadMixin", "bow_draw"),
             Map.entry("tweaks.ArrowDamageMixin", "arrow_damage"),
-            Map.entry("tweaks.SkeletonBowGoalMixin", "skeleton_rework"),
             Map.entry("tweaks.AdzeMixin", "adzes"),
             Map.entry("tweaks.StructureSconceMixin", "sconce_swap"),
             Map.entry("tweaks.WorldgenTorchMixin", "sconce_swap"),
@@ -66,8 +67,6 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
             Map.entry("tweaks.ProjectileSpeedMixin", "projectile_speed"),
             Map.entry("tweaks.CrossbowSpeedMixin", "projectile_speed"),
             Map.entry("combat.EnemyProjectileGravityMixin", "projectile_speed"),
-            Map.entry("client.combat.ParryPoseMixin", "parrying"),
-            Map.entry("combat.ParryUseAnimMixin", "parrying"),
             Map.entry("client.OptionsMixin", "default_options"),
             Map.entry("client.tweaks.ClientRecipeBookMixin", "no_recipe_book"),
             Map.entry("client.tweaks.InBedChatScreenTipsMixin", "sleep_tips"),
@@ -75,17 +74,19 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
             Map.entry("client.tweaks.LambDynLightsEngineMixin", "leak_fixes"),
             Map.entry("client.tweaks.LambDynLightsToClearMixin", "leak_fixes"));
 
-    private static final Map<String, String> NEEDS = Map.of(
-            "tweaks.PathMakingBrokenToolMixin", "nomansland",
-            "tweaks.CuttingBoardBrokenToolMixin", "farmersdelight",
-            "tweaks.TimberFrameAdzeMixin", "supplementaries",
-            "tweaks.DispenserAdzeRegisterMixin", "supplementaries",
-            "tweaks.DispenserAdzeUseMixin", "supplementaries",
-            "prospect.OreVeinIndexMixin", "nomansland",
-            "tweaks.CogwheelIngotMixin", "bits_n_bobs",
-            "client.tweaks.CogwheelMetalModelMixin", "bits_n_bobs",
-            "client.tweaks.LambDynLightsEngineMixin", "lambdynlights",
-            "client.tweaks.LambDynLightsToClearMixin", "lambdynlights");
+    private static final Map<String, String> NEEDS = Map.ofEntries(
+            Map.entry("mining.DrillTierMixin", "create"),
+            Map.entry("mining.ContraptionDrillTierMixin", "create"),
+            Map.entry("tweaks.PathMakingBrokenToolMixin", "nomansland"),
+            Map.entry("tweaks.CuttingBoardBrokenToolMixin", "farmersdelight"),
+            Map.entry("tweaks.TimberFrameAdzeMixin", "supplementaries"),
+            Map.entry("tweaks.DispenserAdzeRegisterMixin", "supplementaries"),
+            Map.entry("tweaks.DispenserAdzeUseMixin", "supplementaries"),
+            Map.entry("prospect.OreVeinIndexMixin", "nomansland"),
+            Map.entry("tweaks.CogwheelIngotMixin", "bits_n_bobs"),
+            Map.entry("client.tweaks.CogwheelMetalModelMixin", "bits_n_bobs"),
+            Map.entry("client.tweaks.LambDynLightsEngineMixin", "lambdynlights"),
+            Map.entry("client.tweaks.LambDynLightsToClearMixin", "lambdynlights"));
 
     @Override
     public void onLoad(String mixinPackage) {}

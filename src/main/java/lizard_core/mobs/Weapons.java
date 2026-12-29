@@ -10,14 +10,18 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal;
-import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.ai.goal.WrappedGoal;
 import net.minecraft.world.entity.monster.CrossbowAttackMob;
 import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.player.Player;
@@ -25,38 +29,41 @@ import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public final class Weapons {
-    public record Stash(ItemStack bow, float chance, int draw, boolean committed) {
+    public record Stash(ItemStack bow, float chance, long readyAt, boolean committed) {
         public static final Codec<Stash> CODEC = RecordCodecBuilder.create(i -> i.group(
                 ItemStack.OPTIONAL_CODEC.fieldOf("bow").forGetter(Stash::bow),
                 Codec.FLOAT.fieldOf("chance").forGetter(Stash::chance),
-                Codec.INT.fieldOf("draw").forGetter(Stash::draw),
+                Codec.LONG.optionalFieldOf("ready_at", 0L).forGetter(Stash::readyAt),
                 Codec.BOOL.optionalFieldOf("committed", false).forGetter(Stash::committed)).apply(i, Stash::new));
     }
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, LizardCore.MOD_ID);
     public static final Supplier<AttachmentType<Stash>> STASH = ATTACHMENTS.register("stashed_weapon",
-            () -> AttachmentType.builder(() -> new Stash(ItemStack.EMPTY, 0, 0, false)).serialize(Stash.CODEC).build());
+            () -> AttachmentType.builder(() -> new Stash(ItemStack.EMPTY, 0, 0L, false)).serialize(Stash.CODEC).build());
 
     public static void register(IEventBus modBus) {
         ATTACHMENTS.register(modBus);
         if (!Features.on("skeleton_rework") && !Features.on("pillager_rework")) return;
         modBus.addListener(Weapons::onAttributes);
         NeoForge.EVENT_BUS.addListener(Weapons::onJoin);
+        NeoForge.EVENT_BUS.addListener(Weapons::onEquipmentChange);
         NeoForge.EVENT_BUS.addListener(Weapons::onTick);
-        NeoForge.EVENT_BUS.addListener(Weapons::onIncomingDamage);
-        NeoForge.EVENT_BUS.addListener(Weapons::onDrops);
+        NeoForge.EVENT_BUS.addListener(Weapons::onHurt);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Weapons::onDeath);
     }
 
     private static void onAttributes(EntityAttributeModificationEvent e) {
@@ -74,8 +81,20 @@ public final class Weapons {
             p.goalSelector.addGoal(3, new SniperGoal(p));
             p.goalSelector.addGoal(3, new FlankMeleeGoal(p));
         } else if (mob instanceof PathfinderMob pm) {
+            dropVanillaWeaponGoals(pm);
             pm.goalSelector.addGoal(4, new SniperGoal(pm));
+            pm.goalSelector.addGoal(4, new SwordGoal(pm, 1.2));
         }
+    }
+
+    private static void onEquipmentChange(LivingEquipmentChangeEvent e) {
+        if (e.getEntity() instanceof Mob mob && Squads.skeleton(mob.getType())) dropVanillaWeaponGoals(mob);
+    }
+
+    private static void dropVanillaWeaponGoals(Mob mob) {
+        mob.goalSelector.getAvailableGoals().stream().map(WrappedGoal::getGoal)
+                .filter(g -> g instanceof RangedBowAttackGoal || g instanceof MeleeAttackGoal && !(g instanceof SwordGoal))
+                .toList().forEach(mob.goalSelector::removeGoal);
     }
 
     private static Item sword(Mob mob) {
@@ -91,12 +110,29 @@ public final class Weapons {
         return mob.hasData(STASH);
     }
 
+    public static boolean ready(Mob mob) {
+        return !armed(mob) || mob.level().getGameTime() >= mob.getData(STASH).readyAt();
+    }
+
     private static void stash(Mob mob, boolean committed) {
         mob.stopUsingItem();
         if (mob instanceof CrossbowAttackMob c) c.setChargingCrossbow(false);
+        long readyAt = mob.level().getGameTime() + FeatureConfig.SWAP_TICKS.get();
+        mob.setData(STASH, new Stash(mob.getMainHandItem().copy(), mob.handDropChances[EquipmentSlot.MAINHAND.getIndex()], readyAt, committed));
+        mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(sword(mob)));
+        mob.setDropChance(EquipmentSlot.MAINHAND, 0);
+    }
+
+    private static void restore(Mob mob) {
+        Stash stash = mob.removeData(STASH);
         ItemStack main = mob.getMainHandItem();
-        mob.setData(STASH, new Stash(main.copy(), ((lizard_core.mixin.MobDropChanceAccessor) mob).lizard_core$handDropChances()[EquipmentSlot.MAINHAND.getIndex()], FeatureConfig.SWAP_TICKS.get(), committed));
-        mob.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        if (stash == null || !main.isEmpty() && !main.is(sword(mob))) return;
+        mob.setItemSlot(EquipmentSlot.MAINHAND, stash.bow());
+        mob.setDropChance(EquipmentSlot.MAINHAND, stash.chance());
+    }
+
+    private static boolean lastStand(Mob mob, LivingEntity attacker) {
+        return mob instanceof Pillager p && attacker instanceof Player && !p.hasActiveRaid() && Squads.engaged(mob, attacker).size() <= 1;
     }
 
     private static boolean shouldCommit(Mob mob, LivingEntity target) {
@@ -112,60 +148,43 @@ public final class Weapons {
     }
 
     private static void onTick(EntityTickEvent.Post e) {
-        if (!(e.getEntity() instanceof Mob mob) || mob.level().isClientSide || !Squads.squadMob(mob.getType())) return;
+        if (!(e.getEntity() instanceof Mob mob) || mob.level().isClientSide || !mob.isAlive() || !Squads.squadMob(mob.getType())) return;
         LivingEntity target = mob.getTarget();
         boolean live = target != null && target.isAlive();
         double dist = live ? mob.distanceToSqr(target) : Double.MAX_VALUE;
-        ItemStack main = mob.getMainHandItem();
 
-        if (!mob.hasData(STASH)) {
-            if (!Squads.ranged(mob) || !live) return;
-            double range = swordRange(mob);
-            if (dist <= range * range) {
-                if (!(mob instanceof Pillager) && mob.isUsingItem()) return;
-                stash(mob, false);
-            } else if ((mob.tickCount + mob.getId()) % 10 == 0 && shouldCommit(mob, target)) {
-                stash(mob, true);
-            }
+        if (armed(mob)) {
+            double bowRange = FeatureConfig.SKELETON_BOW_RANGE.get();
+            if (!live || !mob.getData(STASH).committed() && dist >= bowRange * bowRange) restore(mob);
             return;
         }
-
-        Stash stash = mob.getData(STASH);
-        double bowRange = FeatureConfig.SKELETON_BOW_RANGE.get();
-        if (!live || !stash.committed() && dist > bowRange * bowRange) {
-            mob.removeData(STASH);
-            if (!main.isEmpty() && !main.is(sword(mob))) return;
-            mob.setItemSlot(EquipmentSlot.MAINHAND, stash.bow());
-            mob.setDropChance(EquipmentSlot.MAINHAND, stash.chance());
-        } else if (stash.draw() > 0) {
-            int draw = stash.draw() - 1;
-            mob.setData(STASH, new Stash(stash.bow(), stash.chance(), draw, stash.committed()));
-            if (draw == 0) {
-                mob.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(sword(mob)));
-                mob.setDropChance(EquipmentSlot.MAINHAND, 0);
-            }
+        if (!live || !Squads.ranged(mob)) return;
+        double range = swordRange(mob);
+        if (dist <= range * range) {
+            if (mob instanceof Pillager p ? !PillagerSquadGoal.avoidsMelee(p) : !mob.isUsingItem()) stash(mob, false);
+        } else if ((mob.tickCount + mob.getId()) % 10 == 0 && shouldCommit(mob, target)) {
+            stash(mob, true);
         }
     }
 
-    private static void onIncomingDamage(LivingIncomingDamageEvent e) {
-        if (e.getSource().getDirectEntity() instanceof Mob m && Squads.squadMob(m.getType()) && m.hasData(STASH) && m.getData(STASH).draw() > 0)
-            e.setCanceled(true);
+    private static void onHurt(LivingDamageEvent.Post e) {
+        DamageSource source = e.getSource();
+        if (!(e.getEntity() instanceof Mob mob) || mob.level().isClientSide || !mob.isAlive() || !Squads.squadMob(mob.getType())) return;
+        if (!(source.getDirectEntity() instanceof LivingEntity attacker) || source.getEntity() != attacker || source.is(DamageTypeTags.IS_EXPLOSION)) return;
+        if (!armed(mob) && !Squads.ranged(mob) || !mob.canAttack(attacker) || mob.isAlliedTo(attacker)) return;
+        mob.setTarget(attacker);
+        if (mob.getTarget() != attacker) return;
+        boolean lastStand = lastStand(mob, attacker);
+        if (!armed(mob)) {
+            stash(mob, lastStand);
+        } else if (lastStand) {
+            Stash stash = mob.getData(STASH);
+            mob.setData(STASH, new Stash(stash.bow(), stash.chance(), stash.readyAt(), true));
+        }
     }
 
-    private static void onDrops(LivingDropsEvent e) {
-        if (!(e.getEntity() instanceof Mob mob) || !Squads.squadMob(mob.getType()) || !mob.hasData(STASH)) return;
-        Stash stash = mob.getData(STASH);
-        ItemStack bow = stash.bow().copy();
-        var random = mob.getRandom();
-        if (!bow.isEmpty() && (e.isRecentlyHit() || stash.chance() > 1) && random.nextFloat() < stash.chance()) {
-            if (stash.chance() <= 1 && bow.isDamageableItem()) {
-                int max = bow.getMaxDamage();
-                bow.setDamageValue(max - random.nextInt(1 + random.nextInt(Math.max(max - 3, 1))));
-            }
-            ItemEntity item = new ItemEntity(mob.level(), mob.getX(), mob.getY(), mob.getZ(), bow);
-            item.setDefaultPickUpDelay();
-            e.getDrops().add(item);
-        }
+    private static void onDeath(LivingDeathEvent e) {
+        if (e.getEntity() instanceof Mob mob && !mob.level().isClientSide && armed(mob)) restore(mob);
     }
 
     private Weapons() {}

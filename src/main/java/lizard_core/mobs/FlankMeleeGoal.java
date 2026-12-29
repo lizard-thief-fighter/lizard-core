@@ -2,24 +2,24 @@ package lizard_core.mobs;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.phys.Vec3;
-public class FlankMeleeGoal extends MeleeAttackGoal {
+
+public class FlankMeleeGoal extends SwordGoal {
     private static final double ENGAGE = 4;
     private int repath;
 
     public FlankMeleeGoal(PathfinderMob mob) {
-        super(mob, 1.1, true);
+        super(mob, 1.1);
     }
 
     @Override
     public boolean canUse() {
-        return !mob.getMainHandItem().isEmpty() && !Squads.ranged(mob) && super.canUse();
+        return !mob.getMainHandItem().isEmpty() && super.canUse();
     }
 
     @Override
     public boolean canContinueToUse() {
-        return !mob.getMainHandItem().isEmpty() && !Squads.ranged(mob) && super.canContinueToUse();
+        return !mob.getMainHandItem().isEmpty() && super.canContinueToUse();
     }
 
     @Override

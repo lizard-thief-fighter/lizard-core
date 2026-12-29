@@ -1,5 +1,19 @@
 # changelog
 
+## 0.39.1
+- only axes n picks jump crit, only swords get the parry crit. both are item tags
+- hitting a parried mob with something else doesn't waste the crit
+
+## 0.39.0
+- blocking has no timer now, hold it as long as you want. every hit you catch is a parry
+- catch it within half a second of raising your weapon to get the crit, or keep the arrow
+- blocking barely slows you down, but there's a short wait after a parry or letting go
+- hit a skeleton n it drops the bow and comes at you with the sword. they let you get closer too
+- pillagers do the same with their knives. lone ones still run, unless you hit them
+- drills mine like an iron pick, no more free deepslate
+- the depths start at y 20, not sea level
+- iron n gold picks mine obsidian, gold is iron tier
+
 ## 0.38.0
 - no more swimming up waterfalls (or lavafalls), riptide n ladders still work
 - fluids from your bucket fall if nothing's under them

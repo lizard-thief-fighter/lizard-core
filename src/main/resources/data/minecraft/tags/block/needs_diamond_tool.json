@@ -1,5 +1,8 @@
 {
   "values": [
     "#lizard_core:diamond_only"
+  ],
+  "remove": [
+    "minecraft:obsidian"
   ]
 }

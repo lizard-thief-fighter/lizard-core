@@ -2,6 +2,7 @@ package lizard_core.mobs;
 
 import java.util.EnumSet;
 import java.util.List;
+import lizard_core.FeatureConfig;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -11,6 +12,10 @@ import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.player.Player;
 public class PillagerSquadGoal extends Goal {
     private enum Mode { NONE, GATHER, FLEE }
+
+    private record Plan(Mode mode, Mob ally) {
+        private static final Plan FIGHT = new Plan(Mode.NONE, null);
+    }
 
     private final Pillager mob;
     private Mode mode = Mode.NONE;
@@ -22,23 +27,27 @@ public class PillagerSquadGoal extends Goal {
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
-    private void evaluate() {
+    private static Plan plan(Pillager mob) {
         LivingEntity t = mob.getTarget();
-        mode = Mode.NONE;
-        ally = null;
-        if (!(t instanceof Player) || !t.isAlive() || mob.hasActiveRaid()) return;
+        if (!(t instanceof Player) || !t.isAlive() || mob.hasActiveRaid()) return Plan.FIGHT;
         List<Mob> engaged = Squads.engaged(mob, t);
-        if (engaged.size() > 2) return;
-        if (Weapons.armed(mob)) return;
+        if (engaged.size() > 2) return Plan.FIGHT;
         var idle = Squads.idleAlly(mob);
-        if (idle.isPresent()) {
-            ally = idle.get();
-            mode = Mode.GATHER;
-            gatherTime = 0;
-        } else if (engaged.size() <= 1 && !mob.hasCustomName() && lizard_core.FeatureConfig.PILLAGER_FLEE.get()) {
-            mode = Mode.FLEE;
-            unseenTime = 0;
-        }
+        if (idle.isPresent()) return new Plan(Mode.GATHER, idle.get());
+        boolean flees = engaged.size() <= 1 && !mob.hasCustomName() && FeatureConfig.PILLAGER_FLEE.get();
+        return flees ? new Plan(Mode.FLEE, null) : Plan.FIGHT;
+    }
+
+    public static boolean avoidsMelee(Pillager mob) {
+        return plan(mob).mode() != Mode.NONE;
+    }
+
+    private void evaluate() {
+        Plan plan = Weapons.armed(mob) ? Plan.FIGHT : plan(mob);
+        mode = plan.mode();
+        ally = plan.ally();
+        gatherTime = 0;
+        unseenTime = 0;
     }
 
     @Override
@@ -53,8 +62,9 @@ public class PillagerSquadGoal extends Goal {
     public boolean canContinueToUse() {
         LivingEntity t = mob.getTarget();
         if (t == null || !t.isAlive()) return false;
+        if (Weapons.armed(mob)) return false;
         if (mode == Mode.FLEE) return true;
-        return mode == Mode.GATHER && !Weapons.armed(mob) && ally != null && ally.isAlive() && ally.getTarget() == null && gatherTime < 200;
+        return mode == Mode.GATHER && ally != null && ally.isAlive() && ally.getTarget() == null && gatherTime < 200;
     }
 
     @Override
@@ -93,7 +103,7 @@ public class PillagerSquadGoal extends Goal {
             }
         } else if (mode == Mode.FLEE) {
             unseenTime = mob.getSensing().hasLineOfSight(t) ? 0 : unseenTime + 1;
-            if (unseenTime >= 40 && lizard_core.FeatureConfig.PILLAGER_DESPAWN.get()) {
+            if (unseenTime >= 40 && FeatureConfig.PILLAGER_DESPAWN.get()) {
                 mob.discard();
                 return;
             }

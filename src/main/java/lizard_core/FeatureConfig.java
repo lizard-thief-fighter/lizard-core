@@ -18,10 +18,12 @@ public final class FeatureConfig {
     public static final ModConfigSpec.IntValue CROSSBOW_DAMAGE;
     public static final ModConfigSpec.BooleanValue ARROW_DAMAGE_MOBS;
     public static final ModConfigSpec.DoubleValue BOW_SPEED;
+    public static final ModConfigSpec.IntValue DEPTHS_Y;
     public static final ModConfigSpec.BooleanValue DEPTHS_NETHER_AND_END;
     public static final ModConfigSpec.DoubleValue SKELETON_HEALTH;
     public static final ModConfigSpec.DoubleValue SKELETON_SWORD_RANGE;
     public static final ModConfigSpec.DoubleValue SKELETON_BOW_RANGE;
+    public static final ModConfigSpec.DoubleValue SKELETON_FLEE_RANGE;
     public static final ModConfigSpec.IntValue SWAP_TICKS;
     public static final ModConfigSpec.DoubleValue PILLAGER_SWORD_RANGE;
     public static final ModConfigSpec.BooleanValue PILLAGER_FLEE;
@@ -32,14 +34,14 @@ public final class FeatureConfig {
     public static final ModConfigSpec.IntValue SPIDER_SLOW_TICKS;
     public static final ModConfigSpec.IntValue SPIDER_SLOW_LEVEL;
     public static final ModConfigSpec.DoubleValue SPIDER_WEB_SPEED;
-    public static final ModConfigSpec.IntValue PARRY_WINDOW;
+    public static final ModConfigSpec.IntValue PARRY_PERFECT;
+    public static final ModConfigSpec.DoubleValue PARRY_BLOCK_SPEED;
     public static final ModConfigSpec.IntValue KIT_COOLDOWN;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> RENAME_RULES;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> WORKSTATION_RULES;
     public static final ModConfigSpec.IntValue FORK_COOLDOWN;
     public static final ModConfigSpec.IntValue FORK_RADIUS;
-    public static final ModConfigSpec.IntValue PARRY_COOLDOWN;
-    public static final ModConfigSpec.IntValue PARRY_SUCCESS_COOLDOWN;
+    public static final ModConfigSpec.IntValue PARRY_RECOVERY;
     public static final ModConfigSpec.IntValue PARRY_STUN;
     public static final ModConfigSpec.IntValue PARRY_EXPOSED_GRACE;
     public static final ModConfigSpec.DoubleValue PARRY_CRIT_BONUS;
@@ -110,14 +112,16 @@ public final class FeatureConfig {
         b.pop();
 
         b.push("layered_mining_level");
+        DEPTHS_Y = b.comment("The depths tags apply below this height in the Overworld.").defineInRange("depths_y", 20, -2048, 2048);
         DEPTHS_NETHER_AND_END = b.comment("Also use the depths tags everywhere in the Nether and the End.").define("nether_and_end", false);
         b.pop();
 
         b.push("skeleton_rework");
         SKELETON_HEALTH = b.comment("Max health of skeletons, strays and bogged.").defineInRange("health", 12.0, 1.0, 1024.0);
-        SKELETON_SWORD_RANGE = b.comment("Distance at which skeletons put the bow away (after the current shot) and draw a stone sword.").defineInRange("sword_range", 4.0, 0.0, 64.0);
-        SKELETON_BOW_RANGE = b.comment("Distance at which they switch back to the bow; closer than this they back off while not shooting or fighting.").defineInRange("bow_range", 8.0, 0.0, 64.0);
-        SWAP_TICKS = b.comment("Ticks to draw the melee weapon (skeletons and pillagers).").defineInRange("swap_ticks", 10, 0, 200);
+        SKELETON_SWORD_RANGE = b.comment("Distance at which skeletons put the bow away (after the current shot) and draw a stone sword. A melee hit makes them do it at once from any distance.").defineInRange("sword_range", 4.0, 0.0, 64.0);
+        SKELETON_BOW_RANGE = b.comment("Distance at which skeletons and pillagers go back to the bow or crossbow.").defineInRange("bow_range", 8.0, 0.0, 64.0);
+        SKELETON_FLEE_RANGE = b.comment("Skeletons holding a bow back off when the target is closer than this.").defineInRange("flee_range", 5.0, 0.0, 64.0);
+        SWAP_TICKS = b.comment("Ticks after drawing the melee weapon before it can hit (skeletons and pillagers). They move in right away.").defineInRange("swap_ticks", 10, 0, 200);
         b.pop();
 
         b.push("pillager_rework");
@@ -136,12 +140,12 @@ public final class FeatureConfig {
         b.pop();
 
         b.push("parrying");
-        PARRY_WINDOW = b.comment("Ticks a parry stays active after right-clicking.").defineInRange("window_ticks", 6, 1, 100);
-        PARRY_COOLDOWN = b.comment("Item cooldown after a parry attempt.").defineInRange("cooldown_ticks", 20, 0, 600);
-        PARRY_SUCCESS_COOLDOWN = b.comment("Shorter cooldown that replaces it after a successful parry, so you don't parry again by accident.").defineInRange("success_cooldown_ticks", 10, 0, 600);
-        PARRY_STUN = b.comment("Ticks a parried melee attacker is stunned: mobs can't move or attack, players can't attack or parry.").defineInRange("stun_ticks", 10, 0, 600);
-        PARRY_EXPOSED_GRACE = b.comment("Extra ticks after the stun in which the next hit on the attacker still gets the parry crit.").defineInRange("exposed_grace_ticks", 10, 0, 600);
-        PARRY_CRIT_BONUS = b.comment("Damage bonus for hitting a parried attacker (0.5 = +50%).").defineInRange("parry_crit_bonus", 0.5, 0.0, 10.0);
+        PARRY_PERFECT = b.comment("Parrying a hit within this many ticks of raising the weapon exposes the attacker to a crit, or puts the projectile in your inventory.").defineInRange("perfect_ticks", 10, 0, 200);
+        PARRY_RECOVERY = b.comment("Ticks before the weapon can be raised again after landing a parry or letting go.").defineInRange("recovery_ticks", 10, 0, 600);
+        PARRY_BLOCK_SPEED = b.comment("Walking speed multiplier while blocking.").defineInRange("block_speed", 0.8, 0.0, 1.0);
+        PARRY_STUN = b.comment("Ticks a parried melee attacker is stunned: it can't move or attack, and players can't parry.").defineInRange("stun_ticks", 10, 0, 600);
+        PARRY_EXPOSED_GRACE = b.comment("Extra ticks after the stun in which the next #lizard_core:can_parry_crit hit on the attacker still gets the parry crit.").defineInRange("exposed_grace_ticks", 10, 0, 600);
+        PARRY_CRIT_BONUS = b.comment("Damage bonus for hitting a parried attacker with a #lizard_core:can_parry_crit weapon (0.5 = +50%).").defineInRange("parry_crit_bonus", 0.5, 0.0, 10.0);
         JUMP_CRIT_BONUS = b.comment("Damage bonus for a jump crit with #lizard_core:can_jump_crit weapons (vanilla is 0.5). Stacks with the parry crit.").defineInRange("jump_crit_bonus", 0.5, 0.0, 10.0);
         PARRY_DEFLECT_ANGLE = b.comment("Degrees off straight back that parried projectiles fly.").defineInRange("deflect_angle", 30.0, 0.0, 180.0);
         b.pop();

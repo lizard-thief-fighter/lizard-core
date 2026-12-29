@@ -9,6 +9,7 @@ import lizard_core.tweaks.BrokenItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -31,6 +32,8 @@ public final class Mining {
     private Mining() {}
 
     public static final TagKey<Block> NEEDS_TOOL = TagKey.create(Registries.BLOCK, LizardCore.id("needs_tool"));
+
+    public static final TagKey<Block> IRON_TIER_DRILLS = TagKey.create(Registries.BLOCK, LizardCore.id("iron_tier_drills"));
 
     public record ExplosionTier(TagKey<Block> incorrect) {
         public static final Codec<ExplosionTier> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -55,7 +58,7 @@ public final class Mining {
     }
 
     private static boolean inDepths(Level level, BlockPos pos) {
-        if (level.dimension() == Level.OVERWORLD) return pos.getY() < level.getSeaLevel();
+        if (level.dimension() == Level.OVERWORLD) return pos.getY() < FeatureConfig.DEPTHS_Y.get();
         return FeatureConfig.DEPTHS_NETHER_AND_END.get() && (level.dimension() == Level.NETHER || level.dimension() == Level.END);
     }
 
@@ -63,9 +66,17 @@ public final class Mining {
         if (!Features.on("layered_mining_level") || !inDepths(level, pos)) return false;
         ItemStack held = player.getMainHandItem();
         if (!(held.getItem() instanceof TieredItem tiered) || BrokenItems.isBroken(held)) return false;
-        ResourceLocation tier = tiered.getTier().getIncorrectBlocksForDrops().location();
-        TagKey<Block> depths = TagKey.create(Registries.BLOCK, LizardCore.id("depths/" + tier.getNamespace() + "/" + tier.getPath()));
-        return state.is(depths);
+        return state.is(depthsTag(tiered.getTier().getIncorrectBlocksForDrops()));
+    }
+
+    private static TagKey<Block> depthsTag(TagKey<Block> incorrect) {
+        ResourceLocation tier = incorrect.location();
+        return TagKey.create(Registries.BLOCK, LizardCore.id("depths/" + tier.getNamespace() + "/" + tier.getPath()));
+    }
+
+    public static boolean deniedForIron(Level level, BlockPos pos, BlockState state) {
+        TagKey<Block> incorrect = BlockTags.INCORRECT_FOR_IRON_TOOL;
+        return state.is(incorrect) || Features.on("layered_mining_level") && inDepths(level, pos) && state.is(depthsTag(incorrect));
     }
 
     private static boolean listed(BlockState state) {

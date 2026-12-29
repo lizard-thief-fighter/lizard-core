@@ -8,10 +8,11 @@
     "tweaks.KilnBlockEntityMixin",
     "tweaks.KilnMenuMixin",
     "mining.FlintTierOresMixin",
+    "mining.DrillTierMixin",
+    "mining.ContraptionDrillTierMixin",
     "toolbelt.SlotPositionAccessor",
     "toolbelt.MenuAddSlotInvoker",
     "toolbelt.InventoryMenuMixin",
-    "MobDropChanceAccessor",
     "StrongholdPortalRoomMixin",
     "perf.BiomeSourceLocateMixin",
     "perf.ChunkGeneratorLocateMixin",
@@ -38,7 +39,6 @@
     "tweaks.ArrowDamageMixin",
     "tweaks.ProjectileSpeedMixin",
     "tweaks.CrossbowSpeedMixin",
-    "tweaks.SkeletonBowGoalMixin",
     "tweaks.AdzeMixin",
     "tweaks.StructureSconceMixin",
     "tweaks.WorldgenTorchMixin",
@@ -58,8 +58,7 @@
     "combat.MobReachHitboxMixin",
     "prospect.ConfiguredFeatureIndexMixin",
     "prospect.OreVeinIndexMixin",
-    "combat.EnemyProjectileGravityMixin",
-    "combat.ParryUseAnimMixin"
+    "combat.EnemyProjectileGravityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -68,7 +67,6 @@
     "client.toolbelt.InventoryScreenMixin",
     "client.SmithingScreenMixin",
     "client.RenamesMixin",
-    "client.combat.ParryPoseMixin",
     "client.OptionsMixin",
     "client.tweaks.CogwheelMetalModelMixin",
     "client.tweaks.DebugKeysMixin",
