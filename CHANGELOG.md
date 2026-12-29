@@ -1,5 +1,48 @@
 # changelog
 
+## 0.39.12
+- players have their normal hitbox again
+- `lizardcore:hitbox` entries can leave out width or height to keep the vanilla one
+
+## 0.39.11
+- pillagers run out too, after eight arrows. both counts are in the config
+
+## 0.39.10
+- skeletons chase you into the sun w/ a sword out, no more freezing at the edge of the shade
+- skeletons only have five arrows, then they come at you
+- skeletons dont pull a sword just cause youre close anymore, only when you hit them or theyre out of arrows
+- skeletons use wooden swords, pillagers use copper knives (copper swords w/o farmers delight)
+
+## 0.39.9
+- f3+f4 works again
+
+## 0.39.8
+- a lot less mixins, should play the same
+- supplementaries can unoxidize things again
+- arrows dont change speed twice when they go through a portal
+- the really old `lizard_core.properties` isnt read anymore
+
+## 0.39.7
+- metal recycling always waits for other mods to finish changing recipes
+
+## 0.39.6
+- broken shears and flint and steel dont work on hives, pumpkins or tnt anymore
+- toolbelt slots stay out of the creative inventory
+
+## 0.39.5
+- voiders, shale, slate and virid > azalea aren't default renames anymore, add them in the config if you want them
+
+## 0.39.4
+- the mod id is `lizardcore` now. old worlds lose their lizard core items, blocks and toolbelts
+- packs that use `lizard_core:` anything need to update. the config moves itself, but config/lizard_core is config/lizardcore now
+- shorter config comments
+
+## 0.39.3
+- thrown knives and tridents don't dupe off dead mobs anymore
+
+## 0.39.2
+- config is sorted into categories, every feature's settings sit right under its switch. your old one gets moved over
+
 ## 0.39.1
 - only axes n picks jump crit, only swords get the parry crit. both are item tags
 - hitting a parried mob with something else doesn't waste the crit

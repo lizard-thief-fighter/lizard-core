@@ -9,10 +9,10 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "lizard_core:bread_slice"
+      "item": "lizardcore:bread_slice"
     },
     {
-      "item": "lizard_core:bread_slice"
+      "item": "lizardcore:bread_slice"
     },
     {
       "tag": "c:foods/cooked_bacon"

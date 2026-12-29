@@ -5,7 +5,7 @@ import pathlib
 import re
 import sys
 
-NS = "lizard_core"
+NS = "lizardcore"
 errors: list[str] = []
 
 

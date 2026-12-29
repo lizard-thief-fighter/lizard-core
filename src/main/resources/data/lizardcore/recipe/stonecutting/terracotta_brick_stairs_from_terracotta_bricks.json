@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "lizardcore:terracotta_bricks"
+  },
+  "result": {
+    "id": "lizardcore:terracotta_brick_stairs",
+    "count": 1
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "type": "lizard_core:remove_drops",
-  "conditions": [],
-  "entities": "#lizard_core:loot/zombies",
-  "all": true
-}

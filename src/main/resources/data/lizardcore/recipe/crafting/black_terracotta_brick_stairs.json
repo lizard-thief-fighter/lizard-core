@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "lizardcore:black_terracotta_bricks"
+    }
+  },
+  "result": {
+    "id": "lizardcore:black_terracotta_brick_stairs",
+    "count": 4
+  }
+}

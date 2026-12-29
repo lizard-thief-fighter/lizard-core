@@ -1,0 +1,25 @@
+{
+  "values": [
+    "#lizardcore:food_groups/minecraft/hearty",
+    {
+      "id": "#lizardcore:food_groups/brewinandchewin/hearty",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/farmersdelight/hearty",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/incubation/hearty",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/nomansdelight/hearty",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/nomansland/hearty",
+      "required": false
+    }
+  ]
+}

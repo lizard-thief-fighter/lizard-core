@@ -1,11 +1,11 @@
 {
   "replace": false,
   "entries": [
-    "lizard_core:sheep_wool",
-    "lizard_core:iron_golem_iron",
-    "lizard_core:skeleton_arrows",
-    "lizard_core:zombie_drops",
-    "lizard_core:spider_eyes",
-    "lizard_core:fresh_copper"
+    "lizardcore:sheep_wool",
+    "lizardcore:iron_golem_iron",
+    "lizardcore:skeleton_arrows",
+    "lizardcore:zombie_drops",
+    "lizardcore:spider_eyes",
+    "lizardcore:fresh_copper"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "values": [
+    "#lizardcore:food_groups/minecraft/wholesome",
+    {
+      "id": "#lizardcore:food_groups/brewinandchewin/wholesome",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/farmersdelight/wholesome",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/nomansland/wholesome",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/nomansdelight/wholesome",
+      "required": false
+    }
+  ]
+}

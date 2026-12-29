@@ -1,13 +1,13 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "lizard_core:block/kiln_back",
-    "north": "lizard_core:block/kiln_front_on",
-    "south": "lizard_core:block/kiln_back",
-    "east": "lizard_core:block/kiln_left",
-    "west": "lizard_core:block/kiln_right",
-    "up": "lizard_core:block/kiln_top_on",
-    "down": "lizard_core:block/kiln_bottom"
+    "particle": "lizardcore:block/kiln_back",
+    "north": "lizardcore:block/kiln_front_on",
+    "south": "lizardcore:block/kiln_back",
+    "east": "lizardcore:block/kiln_left",
+    "west": "lizardcore:block/kiln_right",
+    "up": "lizardcore:block/kiln_top_on",
+    "down": "lizardcore:block/kiln_bottom"
   },
   "display": {
     "firstperson_righthand": {

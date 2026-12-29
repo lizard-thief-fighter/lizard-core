@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizardcore:feature",
+      "feature": "early_game"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/copper"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "c:nuggets/copper"
+    },
+    "i": {
+      "tag": "c:ingots/copper"
+    }
+  },
+  "pattern": [
+    " #",
+    "ii",
+    "i "
+  ],
+  "result": {
+    "id": "nomansland:tap",
+    "count": 1
+  }
+}

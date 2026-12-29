@@ -7,7 +7,7 @@
     {
       "type": "neoforge:not",
       "value": {
-        "type": "lizard_core:feature",
+        "type": "lizardcore:feature",
         "feature": "tool_rework"
       }
     }

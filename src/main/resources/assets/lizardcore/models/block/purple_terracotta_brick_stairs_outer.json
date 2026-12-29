@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "lizardcore:block/purple_terracotta_bricks",
+    "top": "lizardcore:block/purple_terracotta_bricks",
+    "side": "lizardcore:block/purple_terracotta_bricks"
+  }
+}

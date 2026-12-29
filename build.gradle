@@ -17,7 +17,7 @@ neoForge {
         data { clientData() }
     }
     mods {
-        lizard_core { sourceSet(sourceSets.main) }
+        lizardcore { sourceSet(sourceSets.main) }
     }
 }
 repositories {

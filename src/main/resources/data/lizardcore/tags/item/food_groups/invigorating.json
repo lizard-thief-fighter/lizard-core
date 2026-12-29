@@ -1,0 +1,29 @@
+{
+  "values": [
+    "#lizardcore:food_groups/minecraft/invigorating",
+    {
+      "id": "#lizardcore:food_groups/brewinandchewin/invigorating",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/create/invigorating",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/farmersdelight/invigorating",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/nomansland/invigorating",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/supplementaries/invigorating",
+      "required": false
+    },
+    {
+      "id": "#lizardcore:food_groups/nomansdelight/invigorating",
+      "required": false
+    }
+  ]
+}

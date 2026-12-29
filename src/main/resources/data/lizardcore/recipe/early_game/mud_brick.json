@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "lizardcore:feature",
+      "feature": "early_game"
+    }
+  ],
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "cookingtime": 600,
+  "experience": 0.3,
+  "ingredient": {
+    "item": "lizardcore:mud_cob"
+  },
+  "result": {
+    "id": "lizardcore:mud_brick",
+    "count": 1
+  }
+}
