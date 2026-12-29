@@ -48,6 +48,8 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
             Map.entry("tweaks.DispenserAdzeUseMixin", "adzes"),
             Map.entry("tweaks.PortalChangeMixin", "portal_compasses"),
             Map.entry("tweaks.AxeAbilitiesMixin", "adzes"),
+            Map.entry("tweaks.CogwheelIngotMixin", "metal_cogwheels"),
+            Map.entry("client.tweaks.CogwheelMetalModelMixin", "metal_cogwheels"),
             Map.entry("combat.ProjectileUtilHitboxMixin", "full_hitboxes"),
             Map.entry("combat.InteractHitboxMixin", "full_hitboxes"),
             Map.entry("combat.MobReachHitboxMixin", "full_hitboxes"),
@@ -72,6 +74,8 @@ public final class LizardMixinPlugin implements IMixinConfigPlugin {
             "tweaks.DispenserAdzeRegisterMixin", "supplementaries",
             "tweaks.DispenserAdzeUseMixin", "supplementaries",
             "prospect.OreVeinIndexMixin", "nomansland",
+            "tweaks.CogwheelIngotMixin", "bits_n_bobs",
+            "client.tweaks.CogwheelMetalModelMixin", "bits_n_bobs",
             "client.tweaks.LambDynLightsEngineMixin", "lambdynlights",
             "client.tweaks.LambDynLightsToClearMixin", "lambdynlights");
 

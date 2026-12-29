@@ -1,5 +1,17 @@
 # changelog
 
+## 0.36.2
+- andesite alloy works on cogs too
+
+## 0.36.1
+- metal cogs can have their own textures, `textures/block/cogwheel/<metal>.png` for the teeth n `<metal>_hub.png` for the middle
+
+## 0.36.0
+- metal cogwheels, right click a cog with an ingot (needs bits n bobs)
+
+## 0.35.8
+- steps n vertical steps are out of the shape menu again, vertical stairs stay
+
 ## 0.35.7
 - no more burning dried kelp blocks or cardboard
 - blaze rods smelt 18, resin 3

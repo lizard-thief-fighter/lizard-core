@@ -58,6 +58,7 @@ public final class Features {
         DESCRIPTIONS.put("early_game", "Early-game chain: mud cob and mud bricks, firestarter, campfire glass and bottles, pebble cobblestone, 2x2 kiln (furnace) and crafting table, blast furnace from #lizard_core:blast_bricks, iron/lead smithing table, stone cauldron, copper tree tap; stone ores mine at flint tier and kilns refuse #lizard_core:kiln_refuses.");
         DESCRIPTIONS.put("workstation_swap", "Extra workstation blocks for villager professions (see [workstation_swap]).");
         DESCRIPTIONS.put("toolbelt", "The toolbelt item permanently gives a player a 3x3 crafting grid in their inventory (kept on death).");
+        DESCRIPTIONS.put("metal_cogwheels", "Right-click a cogwheel with an iron, copper, gold, lead, zinc, brass or netherite ingot or andesite alloy to give it that metal. Needs Bits 'n' Bobs.");
         DESCRIPTIONS.put("smithing_table_cleanup", "Smithing table: no template slot art or onboarding tooltips, titled \"Smithing\".");
         DESCRIPTIONS.put("projectile_speed", "Multipliers on player bow and crossbow shot speed (see [projectile_speed]).");
         DESCRIPTIONS.put("arrow_damage", "Fixed bow, bow crit and crossbow arrow damage with no randomness (see [arrow_damage]).");

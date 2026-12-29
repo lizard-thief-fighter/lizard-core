@@ -148,14 +148,10 @@
       }
     },
     "/minecraft:(?<stem>.+)_stair(?<s>s|)/": [
-      "clutternomore:${stem}_step",
-      "clutternomore:vertical_${stem}_stair${s}",
-      "clutternomore:vertical_${stem}_step"
+      "clutternomore:vertical_${stem}_stair${s}"
     ],
     "/(?!minecraft:)(?<ns>[^:]+):(?<stem>.+)_stair(?<s>s|)/": [
-      "clutternomore:${ns}/${stem}_step",
-      "clutternomore:${ns}/vertical_${stem}_stair${s}",
-      "clutternomore:${ns}/vertical_${stem}_step"
+      "clutternomore:${ns}/vertical_${stem}_stair${s}"
     ],
     "/(?<ns>[^:]+):stripped_(?<wood>.+?)_palisade/": [
       "${ns}:stripped_spiked_${wood}_palisade"
