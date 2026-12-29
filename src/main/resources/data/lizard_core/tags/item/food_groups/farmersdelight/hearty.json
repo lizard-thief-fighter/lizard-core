@@ -9,19 +9,7 @@
       "required": false
     },
     {
-      "id": "farmersdelight:baked_cod_stew",
-      "required": false
-    },
-    {
-      "id": "farmersdelight:barbecue_stick",
-      "required": false
-    },
-    {
       "id": "farmersdelight:beef_patty",
-      "required": false
-    },
-    {
-      "id": "farmersdelight:beef_stew",
       "required": false
     },
     {
@@ -30,10 +18,6 @@
     },
     {
       "id": "farmersdelight:chicken_sandwich",
-      "required": false
-    },
-    {
-      "id": "farmersdelight:cod_roll",
       "required": false
     },
     {
@@ -93,10 +77,6 @@
       "required": false
     },
     {
-      "id": "farmersdelight:salmon_roll",
-      "required": false
-    },
-    {
       "id": "farmersdelight:shepherds_pie",
       "required": false
     },
@@ -106,10 +86,6 @@
     },
     {
       "id": "farmersdelight:steak_and_potatoes",
-      "required": false
-    },
-    {
-      "id": "farmersdelight:stuffed_potato",
       "required": false
     }
   ]

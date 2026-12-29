@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "nomansdelight:billhook_bass_with_eggs",
+      "required": false
+    },
+    {
       "id": "nomansdelight:cooked_billhook_bass_slice",
       "required": false
     },
@@ -10,6 +14,26 @@
     },
     {
       "id": "nomansdelight:cooked_venison_chop",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:frog_sandwich",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:horse_wrap",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:meat_pie_slice",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:venison_roulade",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:venison_tartare",
       "required": false
     }
   ]

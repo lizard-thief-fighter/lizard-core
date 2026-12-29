@@ -1,6 +1,18 @@
 {
   "values": [
     {
+      "id": "farmersdelight:baked_cod_stew",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:barbecue_stick",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:beef_stew",
+      "required": false
+    },
+    {
       "id": "farmersdelight:cabbage_rolls",
       "required": false
     },

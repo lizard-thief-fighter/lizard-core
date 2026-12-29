@@ -55,6 +55,8 @@ public final class LizardCore {
         lizard_core.prospect.Prospecting.register(modBus);
         lizard_core.tweaks.TweakEvents.register();
         lizard_core.tweaks.Toolbelt.register(modBus);
+        lizard_core.tweaks.HandRules.register();
+        lizard_core.tweaks.FallDamage.register();
         lizard_core.tweaks.EarlyGame.register();
         lizard_core.tweaks.Rubber.register();
         lizard_core.tweaks.CopperKnife.register();

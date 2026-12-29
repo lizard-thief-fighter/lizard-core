@@ -1,0 +1,114 @@
+{
+  "values": [
+    "minecraft:crafting_table",
+    "minecraft:glistering_melon_slice",
+    {
+      "id": "create:super_glue",
+      "required": false
+    },
+    {
+      "id": "simulated:honey_glue",
+      "required": false
+    },
+    {
+      "id": "simulated:contraption_diagram",
+      "required": false
+    },
+    {
+      "id": "exposure:black_and_white_film",
+      "required": false
+    },
+    {
+      "id": "exposure:color_film",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_cyclic",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_flinging",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_haunted",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_heavy",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_everlasting",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_enduring",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_glacial",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_hallowed",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_swift",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_recollection",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_lucky",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_aquatic",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_puncturing",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_secure",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_fiery",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_infested",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_light",
+      "required": false
+    },
+    {
+      "id": "modestmagic:enchantment_tablet_serrated",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:gleaming_salad_block",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:horse_feed",
+      "required": false
+    },
+    {
+      "id": "exposure:aged_photograph",
+      "required": false
+    },
+    {
+      "id": "exposure:high_sensitivity_black_and_white_film",
+      "required": false
+    }
+  ]
+}

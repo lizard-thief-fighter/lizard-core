@@ -50,10 +50,21 @@ public final class FeatureConfig {
     public static final ModConfigSpec.DoubleValue CROSSBOW_SPEED;
     public static final ModConfigSpec.DoubleValue ENEMY_PROJECTILE_SPEED;
 
+    public static final ModConfigSpec.DoubleValue FALL_DAMAGE_HEIGHT;
+    public static final ModConfigSpec.DoubleValue FLUID_SINK_SPEED;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("Feature toggles. Changes apply after a restart.").push(Features.SECTION);
         Features.DESCRIPTIONS.forEach((k, d) -> b.comment(d).define(k, true));
+        b.pop();
+
+        b.push("fall_damage");
+        FALL_DAMAGE_HEIGHT = b.comment("Falls up to this many blocks don't hurt. Vanilla is 3. Mobs with their own safe height keep it.").defineInRange("min_height", 4.0, 0.0, 1024.0);
+        b.pop();
+
+        b.push("no_fluid_climbing");
+        FLUID_SINK_SPEED = b.comment("Slowest speed players sink at in fluids that flow down, in blocks per second.").defineInRange("sink_speed", 2.0, 0.0, 20.0);
         b.pop();
 
         b.push("sniping");
@@ -143,7 +154,7 @@ public final class FeatureConfig {
 
         b.push("renames");
         RENAME_RULES = b.comment("Display-name renames as \"id_token|From|To\". Applies to block/item/entity lang keys containing _id_token (biome and structure names untouched).")
-                .defineListAllowEmpty("rules", java.util.List.of("dark_oak|Dark Oak|Yew", "jungle|Jungle|Mahogany", "enderman|Enderman|Voider", "ender_pearl|Ender Pearl|Voider Pearl", "ender_chest|Ender Chest|Voider Chest", "ender_eye|Eye of Ender|Eye of the Void", "eye_of_ender|Eye of Ender|Eye of the Void", "wooden_pickaxe|Wooden|Flint", "wooden_axe|Wooden|Flint", "wooden_hoe|Wooden|Flint", "wooden_spear|Wooden|Flint", "stone_pickaxe|Stone|Copper", "stone_axe|Stone|Copper", "stone_hoe|Stone|Copper", "stone_shovel|Stone|Copper", "stone_sword|Stone|Copper", "stone_spear|Stone|Copper", "=block.minecraft.furnace|Furnace|Kiln", "=container.furnace|Furnace|Kiln", "=item.minecraft.brick|Brick|Clay Brick", "=block.minecraft.bricks|Bricks|Clay Bricks", "=block.minecraft.brick_slab|Brick|Clay Brick", "=block.minecraft.brick_stairs|Brick|Clay Brick", "=block.minecraft.brick_wall|Brick|Clay Brick", "stone!end_stone!c_stones|Stone|Shale", "deepslate|Deepslate|Slate", "=block.minecraft.tripwire_hook|Tripwire Hook|Hook", "virid|Virid|Azalea", "=block.supplementaries.crank|Crank|Redstone Crank", "=block.create.hand_crank|Hand Crank|Mechanical Crank", "=item.minecraft.chainmail_helmet|Chainmail|Copper", "=item.minecraft.chainmail_chestplate|Chainmail|Copper", "=item.minecraft.chainmail_leggings|Chainmail|Copper", "=item.minecraft.chainmail_boots|Chainmail|Copper"), () -> "token|From|To", o -> o instanceof String);
+                .defineListAllowEmpty("rules", java.util.List.of("dark_oak|Dark Oak|Yew", "jungle|Jungle|Mahogany", "enderman|Enderman|Voider", "ender_pearl|Ender Pearl|Voider Pearl", "ender_chest|Ender Chest|Voider Chest", "ender_eye|Eye of Ender|Eye of the Void", "eye_of_ender|Eye of Ender|Eye of the Void", "wooden_pickaxe|Wooden|Flint", "wooden_axe|Wooden|Flint", "wooden_hoe|Wooden|Flint", "wooden_spear|Wooden|Flint", "stone_pickaxe|Stone|Copper", "stone_axe|Stone|Copper", "stone_hoe|Stone|Copper", "stone_shovel|Stone|Copper", "stone_sword|Stone|Copper", "stone_spear|Stone|Copper", "=block.minecraft.furnace|Furnace|Kiln", "=container.furnace|Furnace|Kiln", "=item.minecraft.brick|Brick|Clay Brick", "=block.minecraft.bricks|Bricks|Clay Bricks", "=block.minecraft.brick_slab|Brick|Clay Brick", "=block.minecraft.brick_stairs|Brick|Clay Brick", "=block.minecraft.brick_wall|Brick|Clay Brick", "stone!end_stone!c_stones|Stone|Shale", "deepslate|Deepslate|Slate", "=block.minecraft.tripwire_hook|Tripwire Hook|Hook", "=block.minecraft.redstone_torch|Redstone Torch|Redstone Node", "=block.minecraft.redstone_wall_torch|Redstone Wall Torch|Redstone Wall Node", "virid|Virid|Azalea", "=block.supplementaries.crank|Crank|Redstone Crank", "=block.create.hand_crank|Hand Crank|Mechanical Crank", "=item.minecraft.chainmail_helmet|Chainmail|Copper", "=item.minecraft.chainmail_chestplate|Chainmail|Copper", "=item.minecraft.chainmail_leggings|Chainmail|Copper", "=item.minecraft.chainmail_boots|Chainmail|Copper"), () -> "token|From|To", o -> o instanceof String);
         b.pop();
 
         b.push("workstation_swap");

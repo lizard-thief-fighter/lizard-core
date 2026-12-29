@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "nomansdelight:cooked_weeds",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:living_soup_bowl",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:shroomburger",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:spore_salad",
+      "required": false
+    }
+  ]
+}

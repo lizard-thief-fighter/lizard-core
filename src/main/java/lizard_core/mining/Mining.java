@@ -17,8 +17,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
@@ -70,8 +72,13 @@ public final class Mining {
         return Features.on("needs_tool") && (state.is(NEEDS_TOOL) || (FeatureConfig.NEEDS_TOOL_FOR_DROPS.get() && state.requiresCorrectToolForDrops()));
     }
 
+    private static boolean cutsBamboo(Player player, BlockState state) {
+        ItemStack held = player.getMainHandItem();
+        return state.is(Blocks.BAMBOO) && !BrokenItems.isBroken(held) && held.canPerformAction(ItemAbilities.SWORD_DIG);
+    }
+
     private static boolean needsTool(Player player, BlockState state) {
-        return listed(state) && lacksTool(player, state);
+        return listed(state) && !cutsBamboo(player, state) && lacksTool(player, state);
     }
 
     private static void onHarvestCheck(PlayerEvent.HarvestCheck e) {
@@ -83,7 +90,7 @@ public final class Mining {
         if (!listed(e.getState())) return;
         Player player = e.getEntity();
         boolean depths = e.getPosition().map(pos -> deniedInDepths(player, player.level(), pos, e.getState())).orElse(false);
-        if (depths || lacksTool(player, e.getState())) e.setCanceled(true);
+        if (depths || needsTool(player, e.getState())) e.setCanceled(true);
     }
 
     private static void onExplosion(ExplosionEvent.Detonate e) {

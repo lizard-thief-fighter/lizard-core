@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "nomansdelight:billhook_bass_roll",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:fruit_tart",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:lavender_tea",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:nut_bun",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:pesto_pizza_slice",
+      "required": false
+    },
+    {
+      "id": "nomansdelight:smore",
+      "required": false
+    }
+  ]
+}

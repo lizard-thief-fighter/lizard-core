@@ -1,11 +1,19 @@
 {
   "values": [
     {
+      "id": "nomansland:grilled_mushrooms",
+      "required": false
+    },
+    {
       "id": "nomansland:honeyed_apple",
       "required": false
     },
     {
       "id": "nomansland:mashed_potatoes_with_mushrooms",
+      "required": false
+    },
+    {
+      "id": "nomansland:pear_juice",
       "required": false
     },
     {

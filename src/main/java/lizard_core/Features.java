@@ -51,8 +51,8 @@ public final class Features {
         DESCRIPTIONS.put("prospecting_kit", "Right-click stone with the prospecting kit to list the #lizard_core:prospectable features and No Man's Land veins of that biome.");
         DESCRIPTIONS.put("tuning_fork", "Indexes #lizard_core:tuning_forkable features and veins as chunks generate; the tuning fork dings brighter the closer the nearest one is (offhand item with a lizard_core:tuner entry narrows it).");
         DESCRIPTIONS.put("renames", "Display-name renames for wood types, items and mobs (see [renames]); dark oak is yew, jungle wood is mahogany.");
-        DESCRIPTIONS.put("tool_rework", "Flint tools (wooden pickaxe/axe/hoe/spear) from flint, copper tools (stone tier) from copper + tool handles, iron tools on the smithing table, copper armor (chainmail) from copper, copper shears, one hook per craft, metal gear smelts back into ingots; vanilla recipes for those are off.");
-        DESCRIPTIONS.put("sconce_swap", "No Man's Land structures use Supplementaries sconces when both are installed.");
+        DESCRIPTIONS.put("tool_rework", "Flint tools (wooden pickaxe/axe/hoe/spear) from flint, copper tools (stone tier) from copper + tool handles, iron tools on the smithing table, copper armor (chainmail) from copper, copper shears, one hook per craft, vanilla recipes for those are off.");
+        DESCRIPTIONS.put("sconce_swap", "Torches in generated structures, and No Man's Land's own sconces, are Supplementaries sconces. Needs Supplementaries.");
         DESCRIPTIONS.put("adzes", "Hoes are adzes: they strip, scrape and unwax, which axes no longer do. They also mine as an axe, shovel and pickaxe of their tier at half speed.");
         DESCRIPTIONS.put("portal_compasses", "Compasses point to the nearest known nether portal in the Nether and the nearest known end gateway in the End. Lodestone compasses are unchanged.");
         DESCRIPTIONS.put("early_game", "Early-game chain: mud cob and mud bricks, firestarter, campfire glass and bottles, pebble cobblestone, 2x2 kiln (furnace) and crafting table, blast furnace from #lizard_core:blast_bricks, iron/lead smithing table, stone cauldron, copper tree tap; stone ores mine at flint tier and kilns refuse #lizard_core:kiln_refuses.");
@@ -62,6 +62,12 @@ public final class Features {
         DESCRIPTIONS.put("smithing_table_cleanup", "Smithing table: no template slot art or onboarding tooltips, titled \"Smithing\".");
         DESCRIPTIONS.put("projectile_speed", "Multipliers on player bow and crossbow shot speed (see [projectile_speed]).");
         DESCRIPTIONS.put("arrow_damage", "Fixed bow, bow crit and crossbow arrow damage with no randomness (see [arrow_damage]).");
+        DESCRIPTIONS.put("metal_recycling", "Metal items blast back into the metal they were made of, worked out from their cheapest recipe on every reload. #lizard_core:not_recyclable is left out.");
+        DESCRIPTIONS.put("no_torch_placing", "Items in #lizard_core:unplaceable_torches can't be placed.");
+        DESCRIPTIONS.put("food_blocks_offhand", "The offhand item can't be used or placed while the main hand holds food.");
+        DESCRIPTIONS.put("no_debug_screen", "Turns off the F3 screen and its shortcuts, except F3+T and F3+H.");
+        DESCRIPTIONS.put("no_fluid_climbing", "Players can't move up in fluids that flow down, except with a riptide launch or something climbable (see [no_fluid_climbing]).");
+        DESCRIPTIONS.put("placed_fluids_fall", "Fluid sources placed from a player's bucket fall until something holds them.");
         DESCRIPTIONS.put("bow_draw", "Bows need a minimum draw, are perfectly accurate and crit only in a short window after full draw (see [bow_draw]).");
     }
 

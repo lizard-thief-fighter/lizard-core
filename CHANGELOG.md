@@ -1,5 +1,24 @@
 # changelog
 
+## 0.38.0
+- no more swimming up waterfalls (or lavafalls), riptide n ladders still work
+- fluids from your bucket fall if nothing's under them
+
+## 0.37.1
+- falls hurt from over 4 blocks now, was 3
+
+## 0.37.0
+- metal stuff melts back down in a blast furnace, you get what it cost
+- torches can't be placed anymore, structures use sconces instead
+- redstone torches are redstone nodes
+- no offhand while you're holding food
+- no f3 screen, f3+t n f3+h still work
+- fall damage height is a config now
+- campfires drop themselves
+- bamboo needs an axe (or a sword)
+- flint picks can't mine cobble again
+- more foods have groups, some moved
+
 ## 0.36.2
 - andesite alloy works on cogs too
 

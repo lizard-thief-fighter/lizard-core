@@ -64,7 +64,7 @@ public final class TweakEvents {
 
     private static void onBrokenTooltip(ItemTooltipEvent e) {
         if (BrokenItems.isBroken(e.getItemStack()))
-            e.getToolTip().add(Component.translatable("item.lizard_core.broken").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            e.getToolTip().add(Component.translatable("item.lizard_core.broken").withStyle(ChatFormatting.DARK_RED));
     }
 
     private static void onBonemeal(BonemealEvent e) {

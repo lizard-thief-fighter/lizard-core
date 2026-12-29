@@ -20,6 +20,10 @@
     {
       "id": "#lizard_core:food_groups/supplementaries/invigorating",
       "required": false
+    },
+    {
+      "id": "#lizard_core:food_groups/nomansdelight/invigorating",
+      "required": false
     }
   ]
 }

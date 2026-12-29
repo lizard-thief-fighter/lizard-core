@@ -13,6 +13,10 @@
       "required": false
     },
     {
+      "id": "nomansland:pancake",
+      "required": false
+    },
+    {
       "id": "nomansland:pasta_with_pesto",
       "required": false
     },
