@@ -1,5 +1,20 @@
 # changelog
 
+## 0.35.7
+- no more burning dried kelp blocks or cardboard
+- blaze rods smelt 18, resin 3
+
+## 0.35.6
+- coal smelts 9, charcoal 3, lava 99
+- coal blocks don't burn anymore
+- lead doesn't melt in cauldrons by default
+
+## 0.35.5
+- flint pickaxes can mine cobble n mossy cobble
+
+## 0.35.4
+- firestarter takes rope now, still string if you have no rope mod
+
 ## 0.35.3
 - steps, vertical steps n vertical stairs are in the shape menu now
 

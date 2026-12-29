@@ -1,7 +1,39 @@
 {
+  "remove": [
+    "minecraft:coal_block",
+    "minecraft:dried_kelp_block",
+    "create:cardboard",
+    "create:cardboard_block",
+    "create:bound_cardboard_block",
+    "create:cardboard_helmet",
+    "create:cardboard_chestplate",
+    "create:cardboard_leggings",
+    "create:cardboard_boots",
+    "create:cardboard_sword"
+  ],
   "values": {
-    "minecraft:coal_block": {
-      "burn_time": 400
+    "minecraft:coal": {
+      "burn_time": 1800
+    },
+    "minecraft:charcoal": {
+      "burn_time": 600
+    },
+    "minecraft:lava_bucket": {
+      "burn_time": 19800
+    },
+    "minecraft:blaze_rod": {
+      "burn_time": 3600
+    },
+    "nomansland:resin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "nomansland"
+        }
+      ],
+      "neoforge:value": {
+        "burn_time": 600
+      }
     }
   }
 }

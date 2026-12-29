@@ -41,6 +41,7 @@ public final class LizardCore {
 
     public LizardCore(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.STARTUP, FeatureConfig.SPEC, Features.FILE);
+        ConfigDefaults.write();
         ITEMS.register(modBus);
         CONDITIONS.register(modBus);
         LOOT_MODIFIERS.register(modBus);

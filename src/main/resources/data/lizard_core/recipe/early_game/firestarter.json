@@ -3,6 +3,13 @@
     {
       "type": "lizard_core:feature",
       "feature": "early_game"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ropes"
+      }
     }
   ],
   "type": "minecraft:crafting_shapeless",
@@ -12,7 +19,7 @@
       "tag": "c:rods/wooden"
     },
     {
-      "tag": "c:strings"
+      "tag": "c:ropes"
     },
     {
       "tag": "c:rods/wooden"
