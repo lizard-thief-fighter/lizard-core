@@ -75,7 +75,10 @@ public final class Mining {
     }
 
     public static boolean deniedForIron(Level level, BlockPos pos, BlockState state) {
-        TagKey<Block> incorrect = BlockTags.INCORRECT_FOR_IRON_TOOL;
+        return deniedFor(BlockTags.INCORRECT_FOR_IRON_TOOL, level, pos, state);
+    }
+
+    private static boolean deniedFor(TagKey<Block> incorrect, Level level, BlockPos pos, BlockState state) {
         return state.is(incorrect) || Features.on("layered_mining_level") && inDepths(level, pos) && state.is(depthsTag(incorrect));
     }
 
@@ -115,6 +118,6 @@ public final class Mining {
             if (id == null || FeatureConfig.DEFAULT_EXPLOSION_TIER.get().isBlank()) return;
             incorrect = TagKey.create(Registries.BLOCK, id);
         }
-        e.getAffectedBlocks().removeIf(pos -> e.getLevel().getBlockState(pos).is(incorrect));
+        e.getAffectedBlocks().removeIf(pos -> deniedFor(incorrect, e.getLevel(), pos, e.getLevel().getBlockState(pos)));
     }
 }

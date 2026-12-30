@@ -1,5 +1,21 @@
 # changelog
 
+## 0.41.3
+- firestarter lights anything flint and steel does (fires, portals, tnt, creepers), still one use
+- firestarter has no description anymore
+
+## 0.41.2
+- create pipes and hose pulleys cant pull infinite water out of a tiny pool anymore, even w/ `waterSourceConversion` on. oceans still work for hose pulleys
+
+## 0.41.1
+- nml explosives (dynamite) only blow up what an iron pick can mine, so no deepslate below y 20. tnt is diamond tier
+
+## 0.41.0
+- redstone ore drops cinnabar now. a pick on the cutting board gets 1 redstone out of it, milling gets 2
+- redstone ore is called cinnabar ore (add the new rules yourself if you already have a config)
+- copper picks can mine every deepslate ore
+- asurine, crimsite, ochrum and veridium need a diamond pick
+
 ## 0.40.1
 - flowing water washes away glow lichen and pebbles (`lizardcore:washes_away`)
 

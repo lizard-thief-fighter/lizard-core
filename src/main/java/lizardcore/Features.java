@@ -59,7 +59,7 @@ public final class Features {
         feature("tools", "spyglass", "scroll to zoom, back to 10x each time you raise it");
 
         feature("crafting", "tool_rework", "flint tools (wooden) from flint\ncopper tools (stone) from copper + tool handles\niron tools on the smithing table\ncopper armor (chainmail) and shears from copper\none hook per craft\nvanilla recipes for these are off");
-        feature("crafting", "early_game", "mud cob, mud bricks, firestarter, campfire glass and bottles\npebble cobblestone, 2x2 kiln (furnace) and crafting table\nblast furnace from #lizardcore:blast_bricks\niron/lead smithing table, stone cauldron, copper tree tap\nstone ores mine at flint tier, kilns refuse #lizardcore:kiln_refuses");
+        feature("crafting", "early_game", "mud cob, mud bricks, firestarter, campfire glass and bottles\npebble cobblestone, 2x2 kiln (furnace) and crafting table\nblast furnace from #lizardcore:blast_bricks\niron/lead smithing table, stone cauldron, copper tree tap\nstone ores mine at flint tier, deepslate ones at copper, kilns refuse #lizardcore:kiln_refuses");
         feature("crafting", "toolbelt", "permanent 3x3 crafting in your inventory, kept on death");
         feature("crafting", "metal_recycling", "blast metal items back into metal, based on their cheapest recipe\nskips #lizardcore:not_recyclable");
         feature("crafting", "metal_cogwheels", "right click a cogwheel w/ an ingot\niron, copper, gold, lead, zinc, brass, netherite or andesite alloy\nneeds bits 'n' bobs");
@@ -72,6 +72,7 @@ public final class Features {
         feature("world", "fresh_copper_drops", "weathered copper drops unweathered, waxed stays waxed");
         feature("world", "placed_fluids_fall", "from buckets, until something holds them");
         feature("world", "wash_away", "flowing water breaks #lizardcore:washes_away");
+        feature("world", "finite_create_water", "pipes and hose pulleys drain water like waterSourceConversion is off\nhose pulleys still get infinite water from big bodies\nneeds create");
         feature("world", "no_torch_placing", "#lizardcore:unplaceable_torches");
         feature("world", "torchflower_light", null);
         feature("world", "azalea_no_tree", null);

@@ -198,6 +198,8 @@ public final class FeatureConfig {
                         "=block.minecraft.tripwire_hook|Tripwire Hook|Hook",
                         "=block.minecraft.redstone_torch|Redstone Torch|Redstone Node",
                         "=block.minecraft.redstone_wall_torch|Redstone Wall Torch|Redstone Node",
+                        "redstone_ore|Redstone Ore|Cinnabar Ore",
+                        "ores_redstone|Redstone Ore|Cinnabar Ore",
                         "=item.minecraft.chainmail_helmet|Chainmail|Copper",
                         "=item.minecraft.chainmail_chestplate|Chainmail|Copper",
                         "=item.minecraft.chainmail_leggings|Chainmail|Copper",

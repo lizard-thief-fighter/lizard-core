@@ -12,10 +12,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import lizardcore.Features;
 import lizardcore.LizardCore;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
@@ -28,17 +26,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.CampfireBlock;
-import net.minecraft.world.level.block.CandleBlock;
-import net.minecraft.world.level.block.CandleCakeBlock;
+import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.gameevent.GameEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 public final class EarlyGame {
@@ -47,23 +42,33 @@ public final class EarlyGame {
     public static final DeferredItem<Item> FIRESTARTER = LizardCore.ITEMS.registerItem("firestarter", Firestarter::new, new Item.Properties().stacksTo(16));
     public static final TagKey<Item> KILN_REFUSES = TagKey.create(Registries.ITEM, LizardCore.id("kiln_refuses"));
     public static final TagKey<Block> FLINT_TIER_ORES = TagKey.create(Registries.BLOCK, LizardCore.id("flint_tier_ores"));
+    public static final TagKey<Block> COPPER_TIER_ORES = TagKey.create(Registries.BLOCK, LizardCore.id("copper_tier_ores"));
 
     private EarlyGame() {}
 
     public static void register(IEventBus modBus) {
         if (!Features.on("early_game")) return;
-        modBus.addListener(EventPriority.LOWEST, EarlyGame::flintTierOres);
-        NeoForge.EVENT_BUS.addListener(EarlyGame::onTooltip);
+        modBus.addListener(EventPriority.LOWEST, EarlyGame::oreTiers);
     }
 
-    private static void flintTierOres(ModifyDefaultComponentsEvent e) {
-        Tool.Rule ores = new Tool.Rule(BuiltInRegistries.BLOCK.getOrCreateTag(FLINT_TIER_ORES), Optional.empty(), Optional.of(true));
+    private static void oreTiers(ModifyDefaultComponentsEvent e) {
+        Tool.Rule flint = drops(FLINT_TIER_ORES);
+        Tool.Rule copper = drops(COPPER_TIER_ORES);
         e.getAllItems().filter(item -> minesStone(item.components().get(DataComponents.TOOL))).toList().forEach(item -> {
             Tool tool = item.components().get(DataComponents.TOOL);
             List<Tool.Rule> rules = new ArrayList<>(tool.rules());
-            rules.addFirst(ores);
+            rules.addFirst(flint);
+            if (!isWoodenTier(tool)) rules.addFirst(copper);
             e.modify(item, b -> b.set(DataComponents.TOOL, new Tool(List.copyOf(rules), tool.defaultMiningSpeed(), tool.damagePerBlock())));
         });
+    }
+
+    private static Tool.Rule drops(TagKey<Block> blocks) {
+        return new Tool.Rule(BuiltInRegistries.BLOCK.getOrCreateTag(blocks), Optional.empty(), Optional.of(true));
+    }
+
+    private static boolean isWoodenTier(Tool tool) {
+        return tool.rules().stream().anyMatch(rule -> rule.blocks().unwrapKey().filter(BlockTags.INCORRECT_FOR_WOODEN_TOOL::equals).isPresent());
     }
 
     private static boolean minesStone(Tool tool) {
@@ -75,11 +80,6 @@ public final class EarlyGame {
         return Features.on("early_game") && stack.is(KILN_REFUSES);
     }
 
-    private static void onTooltip(ItemTooltipEvent e) {
-        if (e.getItemStack().is(FIRESTARTER.get()))
-            e.getToolTip().add(Component.translatable("item.lizardcore.firestarter.tooltip").withStyle(ChatFormatting.GRAY));
-    }
-
     public static final class Firestarter extends Item {
         public static final int DURATION = 32;
 
@@ -87,14 +87,28 @@ public final class EarlyGame {
             super(properties);
         }
 
-        private static boolean lightable(BlockState state) {
-            return CampfireBlock.canLight(state) || CandleBlock.canLight(state) || CandleCakeBlock.canLight(state);
+        private static boolean lightable(UseOnContext context) {
+            Level level = context.getLevel();
+            BlockPos pos = context.getClickedPos();
+            BlockState state = level.getBlockState(pos);
+            return state.getBlock() instanceof TntBlock
+                    || state.getToolModifiedState(context, ItemAbilities.FIRESTARTER_LIGHT, true) != null
+                    || BaseFireBlock.canBePlacedAt(level, pos.relative(context.getClickedFace()), context.getHorizontalDirection());
+        }
+
+        private static boolean light(UseOnContext context, BlockHitResult hit) {
+            Level level = context.getLevel();
+            Player player = context.getPlayer();
+            BlockState state = level.getBlockState(hit.getBlockPos());
+            if (state.getBlock() instanceof TntBlock)
+                return state.useItemOn(new ItemStack(Items.FLINT_AND_STEEL), level, player, context.getHand(), hit).consumesAction();
+            return Items.FLINT_AND_STEEL.useOn(context).consumesAction();
         }
 
         @Override
         public InteractionResult useOn(UseOnContext context) {
             Player player = context.getPlayer();
-            if (player == null || !lightable(context.getLevel().getBlockState(context.getClickedPos()))) return InteractionResult.PASS;
+            if (player == null || !lightable(context)) return InteractionResult.PASS;
             player.startUsingItem(context.getHand());
             return InteractionResult.CONSUME;
         }
@@ -120,14 +134,8 @@ public final class EarlyGame {
             if (!(entity instanceof Player player)) return stack;
             BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
             if (hit.getType() != HitResult.Type.BLOCK) return stack;
-            BlockPos pos = hit.getBlockPos();
-            BlockState state = level.getBlockState(pos);
-            if (!lightable(state)) return stack;
-            level.playSound(player, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
-            if (!level.isClientSide) {
-                level.setBlock(pos, state.setValue(BlockStateProperties.LIT, true), 11);
-                level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-            }
+            if (!level.mayInteract(player, hit.getBlockPos())) return stack;
+            if (!light(new UseOnContext(level, player, player.getUsedItemHand(), stack, hit), hit)) return stack;
             stack.consume(1, player);
             return stack;
         }

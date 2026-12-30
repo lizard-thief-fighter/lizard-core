@@ -28,6 +28,7 @@ public final class LizardCore {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
 
     public static final DeferredItem<Item> TOOL_HANDLE = ITEMS.registerSimpleItem("tool_handle");
+    public static final DeferredItem<Item> CINNABAR = ITEMS.registerSimpleItem("cinnabar");
     public static final DeferredItem<Item> BREAD_SLICE = ITEMS.registerSimpleItem("bread_slice");
 
     public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITIONS = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, MOD_ID);
@@ -76,6 +77,7 @@ public final class LizardCore {
             event.accept(lizardcore.tweaks.EarlyGame.MUD_BRICK);
             event.accept(TOOL_HANDLE);
             event.accept(lizardcore.tweaks.Rubber.RUBBER);
+            event.accept(CINNABAR);
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(lizardcore.tweaks.Toolbelt.TOOLBELT);
