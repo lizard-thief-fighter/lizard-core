@@ -64,7 +64,7 @@ public final class FeatureConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         Features.DESCRIPTIONS.forEach((k, d) -> {
             if (d != null) b.comment(d);
-            b.define(Features.toggle(k), true);
+            b.define(Features.toggle(k), Features.defaultOn(k));
         });
 
         b.push(Features.path("fall_damage"));
@@ -118,7 +118,7 @@ public final class FeatureConfig {
         b.pop(2);
 
         b.push(Features.path("layered_mining_level"));
-        DEPTHS_Y = b.comment("the depths start below this in the overworld").defineInRange("depths_y", 20, -2048, 2048);
+        DEPTHS_Y = b.comment("the depths start below this in the overworld").defineInRange("depths_y", 63, -2048, 2048);
         DEPTHS_NETHER_AND_END = b.comment("count as the depths everywhere").define("nether_and_end", false);
         b.pop(2);
 
@@ -198,8 +198,6 @@ public final class FeatureConfig {
                         "=block.minecraft.tripwire_hook|Tripwire Hook|Hook",
                         "=block.minecraft.redstone_torch|Redstone Torch|Redstone Node",
                         "=block.minecraft.redstone_wall_torch|Redstone Wall Torch|Redstone Node",
-                        "redstone_ore|Redstone Ore|Cinnabar Ore",
-                        "ores_redstone|Redstone Ore|Cinnabar Ore",
                         "=item.minecraft.chainmail_helmet|Chainmail|Copper",
                         "=item.minecraft.chainmail_chestplate|Chainmail|Copper",
                         "=item.minecraft.chainmail_leggings|Chainmail|Copper",

@@ -1,5 +1,40 @@
 # changelog
 
+## 0.44.5
+- more rocks need diamond: smooth basalt, gilded blackstone, scoria, scorchia, shimmer stone, dimstone
+- pointed dripstone is stone, and needs a pick
+
+## 0.44.4
+- new mining tiers
+- flint: stone ores, no stone
+- copper: stone from y 63 up, stone ores, create's ore stones
+- iron, gold and the ritual pick: all stone, every ore but debris, raw ore blocks, obsidian
+- diamond, netherite, tnt and nml explosives: everything
+- deepslate needs diamond everywhere now
+
+## 0.44.3
+- `no_advancements` is gone
+- ore tiers are plain `incorrect_for_x_tool` tags now, so drills and other mods see them too. always on, even w/o `early_game`
+- fall damage height is the safe fall distance attribute now
+- portal compasses use vanilla's portal list, so they also know portals from before the mod was added. only look 256 blocks around you though
+
+## 0.44.2
+- `lizardcore:burn_time` is gone, theres `strict_fuels` instead (off by default). only neoforge's own `furnace_fuels` list burns w/ it on, even if a mod hardcodes something
+
+## 0.44.1
+- `#lizardcore:not_fuel` is a data map now, `lizardcore:burn_time`. beats fuels that mods hardcode, 0 means it doesnt burn
+
+## 0.44.0
+- crushing wheels turn wooden things back into planks (`wood_recycling`), `#lizardcore:not_wood_recyclable` to skip stuff
+- fuels are vanilla again, coal and friends included. `#lizardcore:not_fuel` for anything that shouldnt burn
+- `waterSourceConversion` is off by default in new worlds
+
+## 0.43.1
+- create pipes and hose pulleys are back to normal w/ water, `finite_create_water` is gone
+
+## 0.43.0
+- cinnabar moved to vulgate, redstone ore drops redstone again without it
+
 ## 0.42.0
 - rabbits can actually climb blocks and get to your carrots, ported from litetex's rabbit pathfinding fix
 - mobs give up on paths they're stuck on

@@ -3,6 +3,8 @@
     "#minecraft:base_stone_overworld",
     "#c:stones",
     "#c:cobblestones",
-    "#lizardcore:deepslate_types"
+    "#lizardcore:deepslate_types",
+    "minecraft:dripstone_block",
+    "minecraft:pointed_dripstone"
   ]
 }

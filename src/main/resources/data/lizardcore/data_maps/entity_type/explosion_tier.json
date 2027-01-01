@@ -14,7 +14,7 @@
         }
       ],
       "value": {
-        "incorrect_for": "minecraft:incorrect_for_iron_tool"
+        "incorrect_for": "minecraft:incorrect_for_diamond_tool"
       }
     }
   }

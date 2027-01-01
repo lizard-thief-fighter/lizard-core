@@ -1,0 +1,8 @@
+{
+  "values": [
+    "#lizardcore:iron_tier_ores"
+  ],
+  "remove": [
+    "#lizardcore:flint_tier_ores"
+  ]
+}

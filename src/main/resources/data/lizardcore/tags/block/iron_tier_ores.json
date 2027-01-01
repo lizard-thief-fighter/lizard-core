@@ -1,0 +1,33 @@
+{
+  "values": [
+    "#c:ores",
+    {
+      "id": "#c:storage_blocks/raw_iron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_copper",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_gold",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_zinc",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_lead",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_cinnabar",
+      "required": false
+    }
+  ],
+  "remove": [
+    "#lizardcore:flint_tier_ores",
+    "#c:ores/netherite_scrap"
+  ]
+}

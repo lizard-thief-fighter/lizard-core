@@ -1,15 +1,5 @@
 package lizardcore.tweaks;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.item.component.Tool;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import lizardcore.Features;
 import lizardcore.LizardCore;
 import net.minecraft.core.BlockPos;
@@ -30,7 +20,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -41,40 +30,10 @@ public final class EarlyGame {
     public static final DeferredItem<Item> MUD_BRICK = LizardCore.ITEMS.registerSimpleItem("mud_brick");
     public static final DeferredItem<Item> FIRESTARTER = LizardCore.ITEMS.registerItem("firestarter", Firestarter::new, new Item.Properties().stacksTo(16));
     public static final TagKey<Item> KILN_REFUSES = TagKey.create(Registries.ITEM, LizardCore.id("kiln_refuses"));
-    public static final TagKey<Block> FLINT_TIER_ORES = TagKey.create(Registries.BLOCK, LizardCore.id("flint_tier_ores"));
-    public static final TagKey<Block> COPPER_TIER_ORES = TagKey.create(Registries.BLOCK, LizardCore.id("copper_tier_ores"));
 
     private EarlyGame() {}
 
-    public static void register(IEventBus modBus) {
-        if (!Features.on("early_game")) return;
-        modBus.addListener(EventPriority.LOWEST, EarlyGame::oreTiers);
-    }
-
-    private static void oreTiers(ModifyDefaultComponentsEvent e) {
-        Tool.Rule flint = drops(FLINT_TIER_ORES);
-        Tool.Rule copper = drops(COPPER_TIER_ORES);
-        e.getAllItems().filter(item -> minesStone(item.components().get(DataComponents.TOOL))).toList().forEach(item -> {
-            Tool tool = item.components().get(DataComponents.TOOL);
-            List<Tool.Rule> rules = new ArrayList<>(tool.rules());
-            rules.addFirst(flint);
-            if (!isWoodenTier(tool)) rules.addFirst(copper);
-            e.modify(item, b -> b.set(DataComponents.TOOL, new Tool(List.copyOf(rules), tool.defaultMiningSpeed(), tool.damagePerBlock())));
-        });
-    }
-
-    private static Tool.Rule drops(TagKey<Block> blocks) {
-        return new Tool.Rule(BuiltInRegistries.BLOCK.getOrCreateTag(blocks), Optional.empty(), Optional.of(true));
-    }
-
-    private static boolean isWoodenTier(Tool tool) {
-        return tool.rules().stream().anyMatch(rule -> rule.blocks().unwrapKey().filter(BlockTags.INCORRECT_FOR_WOODEN_TOOL::equals).isPresent());
-    }
-
-    private static boolean minesStone(Tool tool) {
-        return tool != null && tool.rules().stream().anyMatch(rule -> rule.correctForDrops().orElse(false)
-                && rule.blocks().unwrapKey().filter(BlockTags.MINEABLE_WITH_PICKAXE::equals).isPresent());
-    }
+    public static void register() {}
 
     public static boolean kilnRefuses(ItemStack stack) {
         return Features.on("early_game") && stack.is(KILN_REFUSES);

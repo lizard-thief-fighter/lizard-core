@@ -28,6 +28,8 @@ public final class Features {
     private static final Map<String, String> CATEGORY = new LinkedHashMap<>();
     private static final Set<String> HAS_SETTINGS = Set.of("parrying", "bow_draw", "arrow_damage", "projectile_speed", "sniping", "arrow_drops", "skeleton_rework", "pillager_rework", "spider_rework", "creeper_rework", "needs_tool", "layered_mining_level", "explosion_mining_level", "prospecting_kit", "tuning_fork", "no_fluid_climbing", "fall_damage", "workstation_swap", "renames", "spyglass");
 
+    private static final Set<String> OFF_BY_DEFAULT = Set.of("strict_fuels");
+
     static {
         feature("combat", "parrying", "right click w/ #lizardcore:parry_melee / parry_missile weapon to block\nstun on parry, crit afterwards if timed well\nswords can parry arrows, taking the projectile");
         feature("combat", "full_hitboxes", "round up to whole blocks, at least 1x1x1\noverrides in the lizardcore:hitbox data map");
@@ -60,9 +62,11 @@ public final class Features {
         feature("tools", "spyglass", "scroll to zoom, back to 10x each time you raise it");
 
         feature("crafting", "tool_rework", "flint tools (wooden) from flint\ncopper tools (stone) from copper + tool handles\niron tools on the smithing table\ncopper armor (chainmail) and shears from copper\none hook per craft\nvanilla recipes for these are off");
-        feature("crafting", "early_game", "mud cob, mud bricks, firestarter, campfire glass and bottles\npebble cobblestone, 2x2 kiln (furnace) and crafting table\nblast furnace from #lizardcore:blast_bricks\niron/lead smithing table, stone cauldron, copper tree tap\nstone ores mine at flint tier, deepslate ones at copper, kilns refuse #lizardcore:kiln_refuses");
+        feature("crafting", "early_game", "mud cob, mud bricks, firestarter, campfire glass and bottles\npebble cobblestone, 2x2 kiln (furnace) and crafting table\nblast furnace from #lizardcore:blast_bricks\niron/lead smithing table, stone cauldron, copper tree tap\nstone ores mine at flint tier, deepslate ones at iron (always on), kilns refuse #lizardcore:kiln_refuses");
         feature("crafting", "toolbelt", "permanent 3x3 crafting in your inventory, kept on death");
         feature("crafting", "metal_recycling", "blast metal items back into metal, based on their cheapest recipe\nskips #lizardcore:not_recyclable");
+        feature("crafting", "wood_recycling", "crush wooden items back into planks, based on their cheapest recipe\nskips #lizardcore:not_wood_recyclable\nneeds create");
+        feature("crafting", "strict_fuels", "only what's in neoforge's furnace_fuels data map burns, at the time it says\nbeats fuels that mods hardcode");
         feature("crafting", "metal_cogwheels", "right click a cogwheel w/ an ingot\niron, copper, gold, lead, zinc, brass, netherite or andesite alloy\nneeds bits 'n' bobs");
 
         CATEGORY.put("fall_damage", "player");
@@ -73,7 +77,6 @@ public final class Features {
         feature("world", "fresh_copper_drops", "weathered copper drops unweathered, waxed stays waxed");
         feature("world", "placed_fluids_fall", "from buckets, until something holds them");
         feature("world", "wash_away", "flowing water breaks #lizardcore:washes_away");
-        feature("world", "finite_create_water", "pipes and hose pulleys drain water like waterSourceConversion is off\nhose pulleys still get infinite water from big bodies\nneeds create");
         feature("world", "no_torch_placing", "#lizardcore:unplaceable_torches");
         feature("world", "torchflower_light", null);
         feature("world", "azalea_no_tree", null);
@@ -83,7 +86,6 @@ public final class Features {
         feature("world", "workstation_swap", null);
 
         feature("interface", "renames", null);
-        feature("interface", "no_advancements", "lizard core's stay");
         feature("interface", "no_recipe_book", null);
         feature("interface", "smithing_table_cleanup", "no template slot art or onboarding tooltips");
         feature("interface", "smithing_tooltip_cleanup", "no \"applies to\" lines on templates");
@@ -101,6 +103,10 @@ public final class Features {
         DESCRIPTIONS.put(key, description);
     }
 
+    static boolean defaultOn(String key) {
+        return !OFF_BY_DEFAULT.contains(key);
+    }
+
     static String path(String key) {
         return CATEGORY.get(key) + "." + key;
     }
@@ -115,7 +121,7 @@ public final class Features {
 
     public static synchronized boolean on(String key) {
         if (early == null) early = readEarly();
-        return early.getOrDefault(key, true);
+        return early.getOrDefault(key, defaultOn(key));
     }
 
     private static Map<String, Boolean> readEarly() {
@@ -159,7 +165,7 @@ public final class Features {
         Config toggles = old.get(OLD_SECTION);
         CommentedConfig config = ordered();
         for (String k : CATEGORY.keySet()) {
-            if (DESCRIPTIONS.containsKey(k)) config.set(toggle(k), toggles.get(k) instanceof Boolean v ? v : true);
+            if (DESCRIPTIONS.containsKey(k)) config.set(toggle(k), toggles.get(k) instanceof Boolean v ? v : defaultOn(k));
             if (old.get(k) instanceof Config settings) {
                 settings.valueMap().forEach((name, v) -> config.set(path(k) + "." + name, v));
             }
