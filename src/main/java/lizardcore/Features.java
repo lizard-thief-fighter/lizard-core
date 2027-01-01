@@ -42,6 +42,7 @@ public final class Features {
         feature("mobs", "pillager_rework", "fetch backup, swap to swords up close or out of arrows, split into melee/ranged squads");
         feature("mobs", "spider_rework", "#lizardcore:spider_rework shoot slowing webs");
         feature("mobs", "creeper_rework", "no block damage, spread glow lichen instead");
+        feature("mobs", "rabbit_pathfinding", "rabbits climb blocks and reach carrots\nno mob gets stuck on a path forever");
         feature("mobs", "adults_only", "for #lizardcore:no_babies");
         feature("mobs", "sunlit_leaves", "no monsters spawn in daytime under #lizardcore:sunlit_leaves");
         feature("mobs", "loot_tables", "removes drops listed in data/lizardcore/loot_modifiers\nno gear drops from #lizardcore:no_equipment_drops");

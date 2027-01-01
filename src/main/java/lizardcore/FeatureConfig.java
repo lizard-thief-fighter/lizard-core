@@ -205,7 +205,9 @@ public final class FeatureConfig {
                         "=item.minecraft.chainmail_leggings|Chainmail|Copper",
                         "=item.minecraft.chainmail_boots|Chainmail|Copper",
                         "=block.supplementaries.crank|Crank|Redstone Crank",
-                        "=block.create.hand_crank|Hand Crank|Mechanical Crank"), () -> "token|From|To", o -> o instanceof String);
+                        "=block.create.hand_crank|Hand Crank|Mechanical Crank",
+                        "furnace_minecart|Minecart with Furnace|Powered Minecart",
+                        "furnace_minecart|Furnace Minecart|Powered Minecart"), () -> "token|From|To", o -> o instanceof String);
         b.pop(2);
 
         b.push(Features.path("workstation_swap"));

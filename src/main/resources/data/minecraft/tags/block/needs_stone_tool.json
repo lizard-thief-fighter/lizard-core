@@ -4,6 +4,10 @@
     {
       "id": "#lizardcore:blast_bricks",
       "required": false
-    }
+    },
+    { "id": "create:asurine", "required": false },
+    { "id": "create:crimsite", "required": false },
+    { "id": "create:ochrum", "required": false },
+    { "id": "create:veridium", "required": false }
   ]
 }

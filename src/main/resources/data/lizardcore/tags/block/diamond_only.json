@@ -4,10 +4,6 @@
     "minecraft:soul_sand",
     "minecraft:soul_soil",
     "#minecraft:crimson_stems",
-    "#minecraft:warped_stems",
-    { "id": "create:asurine", "required": false },
-    { "id": "create:crimsite", "required": false },
-    { "id": "create:ochrum", "required": false },
-    { "id": "create:veridium", "required": false }
+    "#minecraft:warped_stems"
   ]
 }

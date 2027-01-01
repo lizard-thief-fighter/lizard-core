@@ -10,6 +10,9 @@
     "/minecraft:(?<stem>.+)/": [
       "minecraft:chiseled_${stem}"
     ],
+    "minecraft:bricks": [
+      "clayworks:chiseled_bricks"
+    ],
     "minecraft:quartz_block": [
       "minecraft:chiseled_quartz_block",
       "minecraft:quartz_bricks",

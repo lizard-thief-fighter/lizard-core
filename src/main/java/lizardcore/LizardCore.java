@@ -65,7 +65,6 @@ public final class LizardCore {
         lizardcore.tweaks.Adzes.register(modBus);
         lizardcore.tweaks.PortalCompass.register(modBus);
         lizardcore.tweaks.Workstations.register(modBus);
-        lizardcore.blocks.Terracotta.register(modBus);
         modBus.addListener(LizardCore::addToCreativeTabs);
         if (Features.on("food_groups")) FoodGroups.register(modBus);
         if (Features.on("leak_fixes")) Leaks.register();
@@ -85,9 +84,6 @@ public final class LizardCore {
             event.accept(lizardcore.tweaks.EarlyGame.FIRESTARTER);
             event.accept(lizardcore.prospect.Prospecting.PROSPECTING_KIT);
             event.accept(lizardcore.prospect.Prospecting.TUNING_FORK);
-        }
-        if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
-            lizardcore.blocks.Terracotta.BLOCKS.getEntries().forEach(b -> event.accept(b.get()));
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(BREAD_SLICE);

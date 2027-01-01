@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "lizardcore:block/lime_terracotta_bricks",
-    "top": "lizardcore:block/lime_terracotta_bricks",
-    "side": "lizardcore:block/lime_terracotta_bricks"
-  }
-}

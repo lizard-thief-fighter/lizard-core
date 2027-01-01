@@ -1,5 +1,15 @@
 # changelog
 
+## 0.42.0
+- rabbits can actually climb blocks and get to your carrots, ported from litetex's rabbit pathfinding fix
+- mobs give up on paths they're stuck on
+- no more terracotta bricks and stairs, clayworks does them better. placed ones disappear
+- clayworks chiseled bricks are a shape of bricks (clutter no more)
+- furnace minecarts are powered minecarts (add the new rules yourself if you already have a config)
+
+## 0.41.4
+- asurine, crimsite, ochrum and veridium only need a stone or copper pick now
+
 ## 0.41.3
 - firestarter lights anything flint and steel does (fires, portals, tnt, creepers), still one use
 - firestarter has no description anymore

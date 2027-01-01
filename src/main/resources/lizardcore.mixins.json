@@ -47,7 +47,11 @@
     "combat.MobReachHitboxMixin",
     "prospect.ConfiguredFeatureIndexMixin",
     "prospect.OreVeinIndexMixin",
-    "combat.EnemyProjectileGravityMixin"
+    "combat.EnemyProjectileGravityMixin",
+    "rabbit.NavigationTimeoutMixin",
+    "rabbit.RabbitMixin",
+    "rabbit.RabbitMoveControlMixin",
+    "rabbit.RaidGardenGoalMixin"
   ],
   "injectors": {
     "defaultRequire": 1
